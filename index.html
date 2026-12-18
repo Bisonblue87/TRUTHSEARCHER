@@ -160,6 +160,10 @@
           <button type="button" onclick="switchView(&#39;settings&#39;)" id="nav-settings" class="px-md py-sm rounded-sm font-label text-label-md border border-outline-variant bg-surface-container-lowest text-on-surface-variant hover:text-on-surface hover:bg-surface-container-low transition-colors cursor-pointer">
             Settings
           </button>
+          <button type="button" onclick="openGuideModal()" id="nav-guide" class="inline-flex items-center gap-xs px-md py-sm rounded-sm font-label text-label-md bg-primary text-on-primary border border-primary hover:bg-primary-container transition-colors cursor-pointer">
+            <span class="material-symbols-outlined text-[16px]" aria-hidden="true">menu_book</span>
+            <span>Go Here First</span>
+          </button>
         </div>
       </div>
     </header>
@@ -694,7 +698,73 @@
     </footer>
   </div>
 
+  <!-- Go Here First — Quick User Guide Modal -->
+  <div id="guide-modal" hidden role="dialog" aria-modal="true" aria-labelledby="guide-modal-title" onclick="if(event.target===this) closeGuideModal()" class="fixed inset-0 z-50 bg-black/75 flex items-center justify-center p-lg">
+    <div class="max-w-[780px] w-full bg-surface-container-low border border-primary/50 rounded-md shadow-2xl flex flex-col">
+      <div class="px-xl py-lg border-b border-outline-variant bg-surface-container-lowest flex items-center justify-between gap-md">
+        <div class="flex items-center gap-sm">
+          <span class="material-symbols-outlined text-[20px] text-primary" aria-hidden="true">menu_book</span>
+          <div>
+            <span class="font-label text-label-sm uppercase text-primary">Quick User Guide</span>
+            <h2 id="guide-modal-title" class="font-headline text-headline-md text-on-surface">How to Use Veritas Lens</h2>
+          </div>
+        </div>
+        <button type="button" onclick="closeGuideModal()" aria-label="Close guide" class="p-xs rounded-sm border border-outline-variant bg-surface-container text-on-surface-variant hover:text-on-surface cursor-pointer">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">close</span>
+        </button>
+      </div>
+
+      <div class="p-xl flex flex-col gap-lg">
+        <div class="p-lg rounded bg-surface-container-lowest border border-outline-variant flex flex-col gap-xs">
+          <span class="font-label text-label-sm uppercase text-primary">1 · Run an Audit (New Intake)</span>
+          <ol class="list-decimal list-inside font-body text-body-md text-on-surface-variant flex flex-col gap-xs">
+            <li>Choose an <strong class="text-on-surface">Audit Discipline</strong> (Security &amp; Pentest, Legal &amp; Compliance, Financial Analysis, or HR &amp; People Ops).</li>
+            <li>Paste the <strong class="text-on-surface">Original Prompt</strong> (optional) and the <strong class="text-on-surface">AI Output to Verify</strong>—the claim counter estimates verifiable claims live.</li>
+            <li>Click <strong class="text-on-surface">Launch Verification</strong> to send the text to <code class="font-label text-label-sm text-primary">/api/audit</code> and open results in the Workbench.</li>
+          </ol>
+        </div>
+
+        <div class="p-lg rounded bg-surface-container-lowest border border-outline-variant flex flex-col gap-xs">
+          <span class="font-label text-label-sm uppercase text-primary">2 · Inspect Claims &amp; Counter-Examples (Workbench)</span>
+          <ul class="list-disc list-inside font-body text-body-md text-on-surface-variant flex flex-col gap-xs">
+            <li><strong class="text-on-surface">Telemetry &amp; Status:</strong> Check <strong class="text-success">Consensus</strong>, <strong class="text-warning">Divergent</strong>, and <strong class="text-error">Challenged</strong> counts; the header badge confirms <code class="font-label text-label-sm text-primary">LIVE AUDIT · /api/audit</code> (or <code class="font-label text-label-sm">DEMO FALLBACK</code>).</li>
+            <li><strong class="text-on-surface">Select Any Claim:</strong> Click any claim card on the left to inspect <strong class="text-on-surface">Stress-Test</strong> counter-examples, toggle <strong class="text-on-surface">Assumptions</strong> to strike through dependent claims, and check <strong class="text-on-surface">Provenance</strong> (verbatim facts vs. unverified leaps).</li>
+            <li><strong class="text-on-surface">Divergence Heatmap:</strong> Toggle the switch above the brief to emphasize or mute inline risk highlights.</li>
+          </ul>
+        </div>
+
+        <div class="p-lg rounded bg-surface-container-lowest border border-outline-variant flex flex-col gap-xs">
+          <span class="font-label text-label-sm uppercase text-primary">3 · Additional Surfaces</span>
+          <ul class="list-disc list-inside font-body text-body-md text-on-surface-variant flex flex-col gap-xs">
+            <li><strong class="text-on-surface">Session Notes:</strong> Cross-check AI-synthesized client meeting insights against verbatim transcript timestamps and manual notes.</li>
+            <li><strong class="text-on-surface">Side-Panel:</strong> Compact companion view for reviewing flagged claims alongside an active browser tab.</li>
+            <li><strong class="text-on-surface">Settings:</strong> Configure your analyst profile and toggle <strong class="text-on-surface">Cross-Model Reality Check</strong> and <strong class="text-on-surface">Zero-Retention Mode</strong>.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="px-xl py-md border-t border-outline-variant bg-surface-container-lowest flex items-center justify-end gap-md">
+        <button type="button" onclick="closeGuideModal()" class="px-md py-sm rounded-sm border border-outline-variant bg-surface-container text-on-surface font-body text-label-lg hover:bg-surface-container-high transition-colors cursor-pointer">
+          Close
+        </button>
+        <button type="button" onclick="closeGuideModal(); switchView(&#39;intake&#39;)" class="inline-flex items-center gap-xs px-lg py-sm rounded-sm bg-primary text-on-primary font-body text-label-lg hover:bg-primary-container transition-colors cursor-pointer">
+          <span class="material-symbols-outlined text-[16px]" aria-hidden="true">bolt</span>
+          <span>Start New Audit</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
   <script>
+    function openGuideModal() {
+      document.getElementById('guide-modal').hidden = false;
+    }
+    function closeGuideModal() {
+      document.getElementById('guide-modal').hidden = true;
+    }
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape') closeGuideModal();
+    });
     const VIEW_META = {
       overview: {
         title: 'AI Verification & Audit Suite',
