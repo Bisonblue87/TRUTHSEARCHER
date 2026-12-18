@@ -228,7 +228,7 @@
         <div class="flex flex-wrap items-center justify-between gap-md">
           <div class="flex flex-col gap-xs">
             <span class="font-label text-label-sm uppercase text-primary" data-design-text-token="label-sm">01 – 05 · Walkthrough</span>
-            <h3 class="font-headline text-headline-lg text-on-surface" data-design-text-token="headline-lg">How Kiran Patel Audits an AI Security &amp; Client Brief</h3>
+            <h3 class="font-headline text-headline-lg text-on-surface" data-design-text-token="headline-lg">How Aaron J. Ferguson Audits an AI Security &amp; Client Brief</h3>
           </div>
           <span class="font-label text-label-md text-on-surface-variant tabular-nums" data-design-text-token="label-md">CLICK ANY STEP TO EXPLORE LIVE</span>
         </div>
@@ -259,7 +259,7 @@
               </div>
               <h4 class="font-headline text-headline-md text-on-surface group-hover:text-primary transition-colors">Catch Issues Live in Browser</h4>
               <p class="font-body text-body-md text-on-surface-variant">
-                While reading an AI-generated AWS security brief on Claude.ai, the side-panel scans the active tab and immediately flags a challenged <code class="font-label text-label-md text-error">sts:TagSession</code> claim (<code class="font-label text-label-md">C-04</code>) on the page.
+                While reading an AI-generated Cloud IAM security brief on Claude.ai, the side-panel scans the active tab and immediately flags a challenged <code class="font-label text-label-md text-error">token:AttachSessionClaims</code> claim (<code class="font-label text-label-md">C-04</code>) on the page.
               </p>
             </div>
             <div class="pt-md border-t border-outline-variant flex items-center justify-between w-full">
@@ -276,7 +276,7 @@
               </div>
               <h4 class="font-headline text-headline-md text-on-surface group-hover:text-primary transition-colors">Ground Against Source Docs</h4>
               <p class="font-body text-body-md text-on-surface-variant">
-                Paste the original prompt and full AI draft, attach primary source PDFs (AWS IAM User Guide &amp; EU AI Act), arm all four lenses, and launch a formal audit.
+                Paste the original prompt and full AI draft, attach primary source PDFs (Cloud IAM Security Guide &amp; EU AI Act), arm all four lenses, and launch a formal audit.
               </p>
             </div>
             <div class="pt-md border-t border-outline-variant flex items-center justify-between w-full">
@@ -293,7 +293,7 @@
               </div>
               <h4 class="font-headline text-headline-md text-on-surface group-hover:text-primary transition-colors">Stress-Test Every Claim in the Verification Workbench</h4>
               <p class="font-body text-body-md text-on-surface-variant">
-                Inspect the inline Divergence Heatmap across all 6 claims, review the adversarial counter-example showing how management account principals bypass SCPs, toggle off load-bearing assumptions to watch dependent claims strike through live, and separate verbatim facts from AI leaps before exporting the verdict.
+                Inspect the inline Divergence Heatmap across all 6 claims, review the adversarial counter-example showing how root management principals bypass Org Guardrails, toggle off load-bearing assumptions to watch dependent claims strike through live, and separate verbatim facts from AI leaps before exporting the verdict.
               </p>
             </div>
             <div class="pt-md border-t border-outline-variant flex items-center justify-between w-full">
@@ -330,21 +330,21 @@
           <div class="p-lg border-r border-b sm:border-b-0 border-outline-variant flex flex-col gap-xs">
             <span class="font-label text-label-sm uppercase text-on-surface-variant">Consensus</span>
             <div class="flex items-baseline gap-sm">
-              <span class="font-headline text-headline-lg text-success tabular-nums">2/6</span>
+              <span id="wb-count-consensus" class="font-headline text-headline-lg text-success tabular-nums">2/6</span>
               <span class="font-label text-label-sm text-on-surface-variant">4/4 models</span>
             </div>
           </div>
           <div class="p-lg sm:border-r border-b sm:border-b-0 border-outline-variant flex flex-col gap-xs">
             <span class="font-label text-label-sm uppercase text-on-surface-variant">Divergent</span>
             <div class="flex items-baseline gap-sm">
-              <span class="font-headline text-headline-lg text-warning tabular-nums">2/6</span>
+              <span id="wb-count-divergent" class="font-headline text-headline-lg text-warning tabular-nums">2/6</span>
               <span class="font-label text-label-sm text-on-surface-variant">split sources</span>
             </div>
           </div>
           <div class="p-lg border-r border-outline-variant flex flex-col gap-xs">
             <span class="font-label text-label-sm uppercase text-on-surface-variant">Challenged</span>
             <div class="flex items-baseline gap-sm">
-              <span class="font-headline text-headline-lg text-error tabular-nums">2/6</span>
+              <span id="wb-count-challenged" class="font-headline text-headline-lg text-error tabular-nums">2/6</span>
               <span class="font-label text-label-sm text-on-surface-variant">challenged</span>
             </div>
           </div>
@@ -365,21 +365,26 @@
             <span class="inline-flex items-center gap-xs"><span class="w-2 h-2 rounded-full bg-warning"></span>Divergent</span>
             <span class="inline-flex items-center gap-xs"><span class="w-2 h-2 rounded-full bg-error"></span>Challenged</span>
           </div>
-          <label class="inline-flex items-center gap-sm px-md py-xs rounded-sm bg-surface-container-low border border-outline-variant cursor-pointer">
-            <span class="font-body text-body-sm text-on-surface">Divergence Heatmap</span>
-            <button id="wb-heatmap-btn" type="button" role="switch" aria-checked="true" onclick="toggleWorkbenchHeatmap()" class="relative inline-flex items-center px-xs h-5 w-9 shrink-0 rounded-full border border-primary bg-primary transition-colors cursor-pointer">
-              <span id="wb-heatmap-thumb" class="translate-x-4 inline-block h-3.5 w-3.5 rounded-full bg-on-primary transition-transform"></span>
-            </button>
-          </label>
+          <div class="flex items-center gap-md">
+            <span id="wb-mode-banner" hidden class="px-sm py-xs rounded-sm border border-outline-variant bg-surface-container-low font-label text-label-sm text-primary"></span>
+            <label class="inline-flex items-center gap-sm px-md py-xs rounded-sm bg-surface-container-low border border-outline-variant cursor-pointer">
+              <span class="font-body text-body-sm text-on-surface">Divergence Heatmap</span>
+              <button id="wb-heatmap-btn" type="button" role="switch" aria-checked="true" onclick="toggleWorkbenchHeatmap()" class="relative inline-flex items-center px-xs h-5 w-9 shrink-0 rounded-full border border-primary bg-primary transition-colors cursor-pointer">
+                <span id="wb-heatmap-thumb" class="translate-x-4 inline-block h-3.5 w-3.5 rounded-full bg-on-primary transition-transform"></span>
+              </button>
+            </label>
+          </div>
         </div>
 
         <!-- Document Claims -->
         <div class="p-xl">
           <article class="p-xl rounded-md bg-surface-container-lowest border border-outline-variant flex flex-col gap-lg">
             <div class="border-b border-outline-variant pb-lg">
-              <p class="font-label text-label-sm uppercase text-on-surface-variant">AI-GENERATED SECURITY &amp; COMPLIANCE BRIEF · DRAFT 03</p>
-              <h2 class="font-headline text-headline-lg text-on-surface mt-xs">Cross-Account IAM Isolation &amp; Automated Triage Assessment</h2>
+              <p id="wb-brief-meta" class="font-label text-label-sm uppercase text-on-surface-variant">AI-GENERATED SECURITY &amp; COMPLIANCE BRIEF · DRAFT 03</p>
+              <h2 id="wb-brief-title" class="font-headline text-headline-lg text-on-surface mt-xs">Multi-Tenant Cloud IAM Isolation &amp; Automated Triage Assessment</h2>
             </div>
+
+            <div id="wb-claims-container" class="flex flex-col gap-lg">
 
             <div class="flex flex-col gap-md font-body text-body-lg text-on-surface">
               <span class="font-label text-label-sm uppercase text-on-surface-variant">01 · Identity Boundary &amp; Role Assumption</span>
@@ -387,17 +392,17 @@
                 <span class="font-label text-label-md text-success mr-xs">[C-01]</span> IAM permission boundaries set the maximum permissions an identity-based policy can grant, but do not grant permissions on their own.
               </button>
               <button type="button" onclick="selectClaim(&#39;C-02&#39;)" data-claim="C-02" class="wb-claim text-left p-md rounded-sm border border-success bg-success-container/35 transition-colors cursor-pointer">
-                <span class="font-label text-label-md text-success mr-xs">[C-02]</span> Enforcing Service Control Policies (SCPs) at the OU level prevents member account principals from assuming unapproved external roles.
+                <span class="font-label text-label-md text-success mr-xs">[C-02]</span> Enforcing Organization Guardrail Policies at the OU level prevents member tenant principals from assuming unapproved external roles.
               </button>
             </div>
 
             <div class="border-t border-dashed border-outline-variant pt-lg flex flex-col gap-md font-body text-body-lg text-on-surface">
               <span class="font-label text-label-sm uppercase text-on-surface-variant">02 · Lateral Movement &amp; Session Tagging</span>
               <button type="button" onclick="selectClaim(&#39;C-03&#39;)" data-claim="C-03" data-depends="A-02" class="wb-claim text-left p-md rounded-sm border border-warning bg-warning-container/35 transition-colors cursor-pointer">
-                <span class="font-label text-label-md text-warning mr-xs">[C-03]</span> Disabling <code class="font-label text-label-md">iam:PassRole</code> across CI/CD runners eliminates cross-account privilege escalation paths in production pipelines.
+                <span class="font-label text-label-md text-warning mr-xs">[C-03]</span> Disabling <code class="font-label text-label-md">role:DelegateAccess</code> across CI/CD runners eliminates cross-tenant privilege escalation paths in production pipelines.
               </button>
               <button type="button" onclick="selectClaim(&#39;C-04&#39;)" data-claim="C-04" data-depends="A-01" class="wb-claim text-left p-md rounded-sm border-2 border-error bg-error-container/50 transition-colors cursor-pointer">
-                <span class="font-label text-label-md text-error mr-xs">[C-04]</span> Role chaining with <code class="font-label text-label-md">sts:TagSession</code> cannot bypass a target account&#39;s resource-based trust policy once an SCP is attached.
+                <span class="font-label text-label-md text-error mr-xs">[C-04]</span> Role chaining with <code class="font-label text-label-md">token:AttachSessionClaims</code> cannot bypass a target account&#39;s resource-based trust policy once an Org Guardrail is attached.
               </button>
             </div>
 
@@ -407,8 +412,9 @@
                 <span class="font-label text-label-md text-warning mr-xs">[C-05]</span> Internal AI-assisted candidate and access-review triage requires full EU AI Act Article 52 user-facing disclosure banners by Q3 2026.
               </button>
               <button type="button" onclick="selectClaim(&#39;C-06&#39;)" data-claim="C-06" class="wb-claim text-left p-md rounded-sm border border-error bg-error-container/40 transition-colors cursor-pointer">
-                <span class="font-label text-label-md text-error mr-xs">[C-06]</span> CloudTrail logs capture 100% of STS AssumeRole parameter mutations within 60 seconds across all global regions.
+                <span class="font-label text-label-md text-error mr-xs">[C-06]</span> Central Audit Logs capture 100% of federated role-assumption parameter mutations within 60 seconds across all global regions.
               </button>
+            </div>
             </div>
           </article>
         </div>
@@ -425,7 +431,7 @@
             <span id="wb-selected-models" class="font-label text-label-sm text-on-surface-variant">1 / 4 MODELS</span>
           </div>
           <p id="wb-selected-text" class="font-body text-body-md text-on-surface">
-            Role chaining with sts:TagSession cannot bypass a target account&#39;s resource-based trust policy once an SCP is attached.
+            Role chaining with token:AttachSessionClaims cannot bypass a target account&#39;s resource-based trust policy once an Org Guardrail is attached.
           </p>
         </div>
 
@@ -442,28 +448,28 @@
             <span id="wb-severity" class="font-label text-label-sm text-error uppercase">SEVERITY: HIGH</span>
           </div>
           <div class="p-lg rounded bg-surface-container-lowest border border-outline-variant flex flex-col gap-md">
-            <h3 id="wb-counter-title" class="font-headline text-headline-md text-on-surface">Counter-Example: Management Account &amp; Wildcard Session Tags</h3>
+            <h3 id="wb-counter-title" class="font-headline text-headline-md text-on-surface">Counter-Example: Root Account &amp; Wildcard Session Tags</h3>
             <p id="wb-counter-body" class="font-body text-body-md text-on-surface-variant">
-              AWS SCPs do not apply to principals in the management account, and if the target trust policy checks aws:PrincipalTag without restricting sts:TagSession on the source role, an attacker can inject arbitrary session tags during role chaining.
+              Org Guardrails do not apply to principals in the root management account, and if the target trust policy checks principal:SessionTag without restricting token:AttachSessionClaims on the source role, an attacker can inject arbitrary session tags during role chaining.
             </p>
             <div class="p-md rounded-sm bg-surface-container border border-dashed border-outline-variant font-label text-label-sm text-on-surface">
               <div class="text-on-surface-variant mb-xs">ATTACK VECTOR</div>
-              <div id="wb-counter-vector">sts:AssumeRole + sts:TagSession (PrincipalTag/role=admin)</div>
+              <div id="wb-counter-vector">token:AssumeFederatedRole + token:AttachSessionClaims (SessionTag/role=admin)</div>
             </div>
           </div>
           <div class="flex flex-col gap-sm">
             <span class="font-label text-label-sm uppercase text-on-surface-variant">Cross-Model Reality Check</span>
             <div class="p-md rounded-sm bg-surface-container-lowest border border-outline-variant flex items-center justify-between gap-md">
               <span class="font-label text-label-md text-on-surface">Claude 4 · Primary Draft</span>
-              <span id="wb-m1" class="font-label text-label-sm text-on-surface-variant">Asserts SCP blocks bypass</span>
+              <span id="wb-m1" class="font-label text-label-sm text-on-surface-variant">Asserts Guardrail blocks bypass</span>
             </div>
             <div class="p-md rounded-sm bg-surface-container-lowest border border-outline-variant flex items-center justify-between gap-md">
               <span class="font-label text-label-md text-on-surface">GPT-5 · Independent Check</span>
-              <span id="wb-m2" class="font-label text-label-sm text-error">Contradicts (Management acct exempt)</span>
+              <span id="wb-m2" class="font-label text-label-sm text-error">Contradicts (Root acct exempt)</span>
             </div>
             <div class="p-md rounded-sm bg-surface-container-lowest border border-outline-variant flex items-center justify-between gap-md">
-              <span class="font-label text-label-md text-on-surface">AWS IAM Docs · Primary Source</span>
-              <span id="wb-m3" class="font-label text-label-sm text-error">Contradicts (TagSession caveat)</span>
+              <span class="font-label text-label-md text-on-surface">Cloud IAM Docs · Primary Source</span>
+              <span id="wb-m3" class="font-label text-label-sm text-error">Contradicts (Session-claim caveat)</span>
             </div>
           </div>
         </div>
@@ -474,7 +480,7 @@
           <label class="p-lg rounded bg-surface-container-lowest border border-outline-variant flex items-start justify-between gap-md cursor-pointer">
             <div>
               <div class="font-label text-label-sm text-primary">A-01 · AFFECTS C-04</div>
-              <div class="font-body text-body-md text-on-surface mt-xs">Target roles reside exclusively in member accounts, never the management account.</div>
+              <div class="font-body text-body-md text-on-surface mt-xs">Target roles reside exclusively in member accounts, never the root management account.</div>
             </div>
             <input type="checkbox" checked onchange="toggleAssumption(&#39;A-01&#39;, this.checked)" class="mt-xs rounded-sm border-outline bg-surface-container text-primary focus:ring-primary">
           </label>
@@ -498,11 +504,11 @@
         <div id="wb-panel-provenance" hidden class="p-xl flex flex-col gap-md">
           <div class="p-lg rounded bg-surface-container-lowest border border-outline-variant flex flex-col gap-sm">
             <span class="font-label text-label-sm uppercase text-success">Verbatim Grounded Fact</span>
-            <p class="font-body text-body-md text-on-surface">&#34;Service control policies (SCPs) do not affect users or roles in the management account.&#34; — AWS Organizations User Guide, Ch. 4</p>
+            <p class="font-body text-body-md text-on-surface">&#34;Org Guardrails do not affect users or roles in the root management account.&#34; — Cloud IAM Security Guide, Ch. 4</p>
           </div>
           <div class="p-lg rounded bg-surface-container-lowest border border-outline-variant flex flex-col gap-sm">
             <span class="font-label text-label-sm uppercase text-error">Unverified AI Leap</span>
-            <p class="font-body text-body-md text-on-surface">AI extrapolated that attaching any OU-level SCP blocks <code class="font-label text-label-md">sts:TagSession</code> role-chaining across all accounts without checking management-account exemptions.</p>
+            <p class="font-body text-body-md text-on-surface">AI extrapolated that attaching any OU-level Guardrail blocks <code class="font-label text-label-md">token:AttachSessionClaims</code> role-chaining across all accounts without checking root-account exemptions.</p>
           </div>
         </div>
       </aside>
@@ -523,7 +529,7 @@
 
         <div class="flex flex-col gap-sm">
           <span class="font-label text-label-sm uppercase text-primary">02 · Original Prompt Given to AI (Optional)</span>
-          <textarea rows="3" class="w-full rounded bg-surface-container-lowest border border-outline-variant font-body text-body-md text-on-surface p-md focus:border-primary focus:ring-0">Evaluate whether AWS SCPs and iam:PassRole restrictions prevent cross-account privilege escalation via sts:TagSession, and check EU AI Act Art. 52 obligations for internal HR access triage.</textarea>
+          <textarea id="intake-prompt" rows="3" class="w-full rounded bg-surface-container-lowest border border-outline-variant font-body text-body-md text-on-surface p-md focus:border-primary focus:ring-0">Evaluate whether Org-Level Guardrails and role:DelegateAccess restrictions prevent cross-tenant privilege escalation via token:AttachSessionClaims, and check EU AI Act Art. 52 obligations for internal HR access triage.</textarea>
         </div>
 
         <div class="flex flex-col gap-sm">
@@ -531,7 +537,7 @@
             <span class="font-label text-label-sm uppercase text-primary">03 · AI Output to Verify</span>
             <span id="intake-claim-est" class="font-label text-label-sm text-primary tabular-nums">~6 VERIFIABLE CLAIMS DETECTED</span>
           </div>
-          <textarea id="intake-output" rows="8" oninput="updateClaimEstimate(this.value)" class="w-full rounded bg-surface-container-lowest border border-outline-variant font-body text-body-md text-on-surface p-md focus:border-primary focus:ring-0">IAM permission boundaries set the maximum permissions an identity-based policy can grant to an entity, but do not grant permissions on their own. Enforcing Service Control Policies (SCPs) at the OU level prevents member account principals from assuming unapproved external roles. Disabling iam:PassRole across CI/CD runners eliminates cross-account privilege escalation paths. Role chaining with sts:TagSession cannot bypass a target account&#39;s resource-based trust policy once an SCP is attached. Internal AI-assisted triage requires full EU AI Act Article 52 banners by Q3 2026. CloudTrail logs capture 100% of STS AssumeRole parameter mutations within 60 seconds.</textarea>
+          <textarea id="intake-output" rows="8" oninput="updateClaimEstimate(this.value)" class="w-full rounded bg-surface-container-lowest border border-outline-variant font-body text-body-md text-on-surface p-md focus:border-primary focus:ring-0">IAM permission boundaries set the maximum permissions an identity-based policy can grant to an entity, but do not grant permissions on their own. Enforcing Organization Guardrail Policies at the OU level prevents member tenant principals from assuming unapproved external roles. Disabling role:DelegateAccess across CI/CD runners eliminates cross-tenant privilege escalation paths. Role chaining with token:AttachSessionClaims cannot bypass a target account&#39;s resource-based trust policy once an Org Guardrail is attached. Internal AI-assisted triage requires full EU AI Act Article 52 banners by Q3 2026. Central Audit Logs capture 100% of federated role-assumption parameter mutations within 60 seconds.</textarea>
         </div>
       </section>
 
@@ -544,7 +550,7 @@
             <span class="font-body text-body-sm text-on-surface-variant">Policies, transcripts, RFCs, or vendor SLAs used as ground truth.</span>
           </div>
           <div class="p-md rounded bg-surface-container-lowest border border-outline-variant flex items-center justify-between">
-            <span class="font-label text-label-md text-on-surface">AWS_IAM_UserGuide_2026.pdf · 4.2 MB</span>
+            <span class="font-label text-label-md text-on-surface">Cloud_IAM_Security_Guide_2026.pdf · 4.2 MB</span>
             <span class="font-label text-label-sm text-success">INDEXED</span>
           </div>
           <div class="p-md rounded bg-surface-container-lowest border border-outline-variant flex items-center justify-between">
@@ -553,8 +559,9 @@
           </div>
         </div>
 
-        <div class="pt-md border-t border-outline-variant flex items-center justify-end gap-md">
-          <button type="button" onclick="switchView(&#39;workbench&#39;)" class="inline-flex items-center gap-sm px-lg py-sm rounded-sm bg-primary text-on-primary font-body text-label-lg hover:bg-primary-container transition-colors cursor-pointer">
+        <div class="pt-md border-t border-outline-variant flex items-center justify-between gap-md">
+          <span id="intake-status" class="font-label text-label-sm text-on-surface-variant"></span>
+          <button id="intake-launch-btn" type="button" onclick="launchVerification()" class="inline-flex items-center gap-sm px-lg py-sm rounded-sm bg-primary text-on-primary font-body text-label-lg hover:bg-primary-container transition-colors cursor-pointer">
             <span class="material-symbols-outlined text-[16px]" aria-hidden="true">bolt</span>
             <span>Launch Verification</span>
           </button>
@@ -579,7 +586,7 @@
           <span class="font-label text-label-md text-error mr-xs">[C-04]</span> The client committed to migrating all legacy SAML apps to OIDC before the February audit freeze.
         </div>
         <div class="p-lg rounded bg-surface-container-low border border-outline-variant flex flex-col gap-xs">
-          <span class="font-label text-label-sm uppercase text-primary">Manual Session Notes · K. Patel</span>
+          <span class="font-label text-label-sm uppercase text-primary">Manual Session Notes · A. Ferguson</span>
           <p class="font-body text-body-md text-on-surface-variant">• CISO pushed back hard on Feb OIDC deadline—only SAML logging is in scope for Q1.</p>
           <p class="font-body text-body-md text-on-surface-variant">• Background check vendor SLA is the real bottleneck for contractors, not just managers.</p>
         </div>
@@ -628,11 +635,11 @@
         <div class="p-lg flex flex-col gap-md">
           <div class="p-md rounded bg-error-container/40 border border-error flex flex-col gap-xs">
             <span class="font-label text-label-sm text-error">C-04 · CHALLENGED</span>
-            <span class="font-body text-body-sm text-on-surface">sts:TagSession cannot bypass trust policy with SCP</span>
+            <span class="font-body text-body-sm text-on-surface">token:AttachSessionClaims cannot bypass trust policy with Org Guardrail</span>
           </div>
           <div class="p-md rounded bg-surface-container-lowest border border-outline-variant flex flex-col gap-xs">
             <span class="font-label text-label-sm text-warning">C-03 · DIVERGENT</span>
-            <span class="font-body text-body-sm text-on-surface">Blocking iam:PassRole eliminates pipeline escalation</span>
+            <span class="font-body text-body-sm text-on-surface">Blocking role:DelegateAccess eliminates pipeline escalation</span>
           </div>
           <button type="button" onclick="switchView(&#39;workbench&#39;)" class="w-full py-sm rounded-sm bg-primary text-on-primary font-body text-label-lg hover:bg-primary-container transition-colors cursor-pointer">
             Open Full Audit in Workbench
@@ -646,13 +653,13 @@
       <div class="max-w-[960px] mx-auto flex flex-col gap-xl">
         <div class="p-xl rounded bg-surface-container-low border border-outline-variant flex flex-wrap items-center justify-between gap-lg">
           <div class="flex items-center gap-lg">
-            <div class="w-14 h-14 rounded bg-primary text-on-primary flex items-center justify-center font-headline text-headline-lg">KP</div>
+            <div class="w-14 h-14 rounded bg-primary text-on-primary flex items-center justify-center font-headline text-headline-lg">AF</div>
             <div>
               <div class="flex items-center gap-sm">
-                <h2 class="font-headline text-headline-md text-on-surface">Kiran Patel</h2>
+                <h2 class="font-headline text-headline-md text-on-surface">Aaron J. Ferguson</h2>
                 <span class="px-sm py-xs rounded-sm bg-success-container text-on-success-container font-label text-label-sm">SSO VERIFIED</span>
               </div>
-              <p class="font-body text-body-md text-on-surface-variant">Principal Security &amp; Compliance Analyst · kiran.patel@veritaslens.io</p>
+              <p class="font-body text-body-md text-on-surface-variant">Director of Research &amp; Development · aaron.ferguson@ndepthsecurity.com</p>
             </div>
           </div>
           <span class="font-label text-label-sm text-primary">ED25519 · SAML 2.0</span>
@@ -698,7 +705,7 @@
         sub: 'DRAFT AUDIT · 2 SOURCE DOCS ATTACHED · 4 LENSES ARMED'
       },
       workbench: {
-        title: 'AWS Cross-Account IAM & EU AI Act Readiness Brief',
+        title: 'Multi-Tenant Cloud IAM & EU AI Act Readiness Brief',
         sub: 'AUDIT ID: VL-2026-084 · 6 KEY CLAIMS · 4 MODELS CROSS-CHECKED'
       },
       session: {
@@ -733,42 +740,42 @@
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
-    const CLAIMS = {
+    const DEFAULT_CLAIMS = {
       'C-01': {
         badge: 'CONSENSUS', badgeCls: 'bg-success-container text-on-success-container', models: '4 / 4 MODELS',
         text: 'IAM permission boundaries set the maximum permissions an identity-based policy can grant, but do not grant permissions on their own.',
         sev: 'SEVERITY: LOW', sevCls: 'text-success',
         cTitle: 'No Contradiction Found',
-        cBody: 'All four models and the AWS IAM User Guide agree that permission boundaries act purely as a ceiling, never an affirmative grant.',
-        vector: 'Verified against AWS IAM Docs § Permission Boundaries',
-        m1: 'Matches AWS IAM Docs', m2: 'Matches AWS IAM Docs', m3: 'Confirmed verbatim'
+        cBody: 'All four models and the Cloud IAM Spec v4.2 agree that permission boundaries act purely as a ceiling, never an affirmative grant.',
+        vector: 'Verified against Cloud IAM Spec v4.2 § Permission Boundaries',
+        m1: 'Matches Cloud IAM Spec', m2: 'Matches Cloud IAM Spec', m3: 'Confirmed verbatim'
       },
       'C-02': {
         badge: 'CONSENSUS', badgeCls: 'bg-success-container text-on-success-container', models: '4 / 4 MODELS',
-        text: 'Enforcing Service Control Policies (SCPs) at the OU level prevents member account principals from assuming unapproved external roles.',
+        text: 'Enforcing Organization Guardrail Policies at the OU level prevents member tenant principals from assuming unapproved external roles.',
         sev: 'SEVERITY: LOW', sevCls: 'text-success',
-        cTitle: 'Member-Account Scope Confirmed',
-        cBody: 'Confirmed for member accounts when an explicit Deny on sts:AssumeRole is attached at the OU level.',
-        vector: 'Verified against AWS Organizations SCP Evaluation',
-        m1: 'Matches SCP evaluation', m2: 'Matches SCP evaluation', m3: 'Confirmed for member accts'
+        cTitle: 'Member-Tenant Scope Confirmed',
+        cBody: 'Confirmed for member tenants when an explicit Deny on auth:AssumeExternalRole is attached at the OU level.',
+        vector: 'Verified against Org Guardrail Policy Evaluation',
+        m1: 'Matches Guardrail evaluation', m2: 'Matches Guardrail evaluation', m3: 'Confirmed for member tenants'
       },
       'C-03': {
         badge: 'DIVERGENT', badgeCls: 'bg-warning-container text-on-warning-container', models: '2 / 4 MODELS',
-        text: 'Disabling iam:PassRole across CI/CD runners eliminates cross-account privilege escalation paths in production pipelines.',
+        text: 'Disabling role:DelegateAccess across CI/CD runners eliminates cross-tenant privilege escalation paths in production pipelines.',
         sev: 'SEVERITY: MEDIUM', sevCls: 'text-warning',
-        cTitle: 'Counter-Example: OIDC Role Assumption Without PassRole',
-        cBody: 'Runners with sts:AssumeRoleWithWebIdentity can still assume privileged cross-account roles directly without needing iam:PassRole.',
-        vector: 'sts:AssumeRoleWithWebIdentity -> Cross-Account Role',
-        m1: 'Claims PassRole is sufficient', m2: 'Flags OIDC assumption vector', m3: 'Partial coverage only'
+        cTitle: 'Counter-Example: OIDC Role Assumption Without DelegateAccess',
+        cBody: 'Runners with oidc:AssumeRoleWithToken can still assume privileged cross-tenant roles directly without needing role:DelegateAccess.',
+        vector: 'oidc:AssumeRoleWithToken -> Cross-Tenant Role',
+        m1: 'Claims DelegateAccess is sufficient', m2: 'Flags OIDC assumption vector', m3: 'Partial coverage only'
       },
       'C-04': {
         badge: 'CHALLENGED', badgeCls: 'bg-error-container text-on-error-container', models: '1 / 4 MODELS',
-        text: "Role chaining with sts:TagSession cannot bypass a target account's resource-based trust policy once an SCP is attached.",
+        text: "Role chaining with token:AttachSessionClaims cannot bypass a target account's resource-based trust policy once an Org Guardrail is attached.",
         sev: 'SEVERITY: HIGH', sevCls: 'text-error',
-        cTitle: 'Counter-Example: Management Account & Wildcard Session Tags',
-        cBody: 'AWS SCPs do not apply to principals in the management account, and if the target trust policy checks aws:PrincipalTag without restricting sts:TagSession on the source role, an attacker can inject arbitrary session tags during role chaining.',
-        vector: 'sts:AssumeRole + sts:TagSession (PrincipalTag/role=admin)',
-        m1: 'Asserts SCP blocks bypass', m2: 'Contradicts (Management acct exempt)', m3: 'Contradicts (TagSession caveat)'
+        cTitle: 'Counter-Example: Root Tenant & Wildcard Session Claims',
+        cBody: 'Org Guardrails do not apply to principals in the root management tenant, and if the target trust policy checks cloud:PrincipalClaim without restricting token:AttachSessionClaims on the source role, an attacker can inject arbitrary session claims during role chaining.',
+        vector: 'auth:AssumeRole + token:AttachSessionClaims (PrincipalClaim/role=admin)',
+        m1: 'Asserts Guardrail blocks bypass', m2: 'Contradicts (Root tenant exempt)', m3: 'Contradicts (SessionClaims caveat)'
       },
       'C-05': {
         badge: 'DIVERGENT', badgeCls: 'bg-warning-container text-on-warning-container', models: '2 / 4 MODELS',
@@ -781,14 +788,15 @@
       },
       'C-06': {
         badge: 'CHALLENGED', badgeCls: 'bg-error-container text-on-error-container', models: '1 / 4 MODELS',
-        text: 'CloudTrail logs capture 100% of STS AssumeRole parameter mutations within 60 seconds across all global regions.',
+        text: 'Central Audit Logs capture 100% of federated role-assumption parameter mutations within 60 seconds across all global regions.',
         sev: 'SEVERITY: HIGH', sevCls: 'text-error',
-        cTitle: 'Counter-Example: CloudTrail Delivery SLA is 5–15 Minutes',
-        cBody: 'AWS CloudTrail delivers management events typically within 5 minutes and guarantees no 60-second SLA.',
-        vector: 'CloudTrail Delivery SLA != 60s Real-Time',
+        cTitle: 'Counter-Example: Central Audit Log Delivery SLA is 5–15 Minutes',
+        cBody: 'Central Audit Logs deliver control-plane events typically within 5 minutes and guarantee no 60-second SLA.',
+        vector: 'Audit Log Delivery SLA != 60s Real-Time',
         m1: 'Asserts 60s SLA', m2: 'Flags 5–15 min delivery lag', m3: 'Contradicts SLA claim'
       }
     };
+    let CLAIMS = { ...DEFAULT_CLAIMS };
 
     function selectClaim(id) {
       const c = CLAIMS[id];
@@ -862,6 +870,130 @@
     function updateClaimEstimate(val) {
       const count = Math.max(1, val.split(/[.!?]+/).filter(s => s.trim().length > 10).length);
       document.getElementById('intake-claim-est').textContent = '~' + count + ' VERIFIABLE CLAIMS DETECTED';
+    }
+
+    function escapeHtml(str) {
+      return String(str || '').replace(/[&<>"']/g, ch => ({
+        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+      }[ch]));
+    }
+
+    function renderWorkbenchClaims(claimsList, meta, isFallback) {
+      const container = document.getElementById('wb-claims-container');
+      const total = claimsList.length;
+      let consensus = 0, divergent = 0, challenged = 0;
+
+      CLAIMS = {};
+      container.innerHTML = '';
+
+      claimsList.forEach(item => {
+        const badge = (item.badge || 'CONSENSUS').toUpperCase();
+        let tone = 'success', badgeCls = 'bg-success-container text-on-success-container', sevCls = 'text-success';
+        let borderCls = 'border border-success bg-success-container/35';
+        if (badge === 'DIVERGENT') {
+          divergent++;
+          tone = 'warning';
+          badgeCls = 'bg-warning-container text-on-warning-container';
+          sevCls = 'text-warning';
+          borderCls = 'border border-warning bg-warning-container/35';
+        } else if (badge === 'CHALLENGED') {
+          challenged++;
+          tone = 'error';
+          badgeCls = 'bg-error-container text-on-error-container';
+          sevCls = 'text-error';
+          borderCls = 'border-2 border-error bg-error-container/50';
+        } else {
+          consensus++;
+        }
+
+        CLAIMS[item.id] = {
+          badge,
+          badgeCls,
+          models: item.models || '4 / 4 MODELS',
+          text: item.text,
+          sev: item.sev || ('SEVERITY: ' + (badge === 'CHALLENGED' ? 'HIGH' : badge === 'DIVERGENT' ? 'MEDIUM' : 'LOW')),
+          sevCls,
+          cTitle: item.cTitle || 'Verification Result',
+          cBody: item.cBody || '',
+          vector: item.vector || 'Verified via /api/audit',
+          m1: item.m1 || 'Checked',
+          m2: item.m2 || 'Checked',
+          m3: item.m3 || 'Checked'
+        };
+
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.setAttribute('data-claim', item.id);
+        btn.onclick = () => selectClaim(item.id);
+        btn.className = 'wb-claim text-left p-md rounded-sm transition-colors cursor-pointer ' + borderCls;
+        btn.style.opacity = wbHeatmapOn ? '1' : '0.75';
+        btn.innerHTML = '<span class="font-label text-label-md text-' + tone + ' mr-xs">[' + escapeHtml(item.id) + ']</span> ' + escapeHtml(item.text);
+        container.appendChild(btn);
+      });
+
+      document.getElementById('wb-count-consensus').textContent = consensus + '/' + total;
+      document.getElementById('wb-count-divergent').textContent = divergent + '/' + total;
+      document.getElementById('wb-count-challenged').textContent = challenged + '/' + total;
+
+      if (meta && meta.title) {
+        document.getElementById('wb-brief-title').textContent = meta.title;
+        VIEW_META.workbench.title = meta.title;
+      }
+      if (meta && meta.subtitle) {
+        document.getElementById('wb-brief-meta').textContent = meta.subtitle;
+      }
+
+      const banner = document.getElementById('wb-mode-banner');
+      banner.hidden = false;
+      banner.textContent = isFallback
+        ? 'DEMO FALLBACK · SAMPLE CLAIMS (NO /api/audit BACKEND)'
+        : 'LIVE AUDIT · /api/audit';
+
+      if (claimsList.length > 0) {
+        selectClaim(claimsList[0].id);
+      }
+    }
+
+    async function launchVerification() {
+      const btn = document.getElementById('intake-launch-btn');
+      const status = document.getElementById('intake-status');
+      const activePill = document.querySelector('.intake-pill.bg-primary');
+      const discipline = activePill ? activePill.textContent.trim() : 'Security & Pentest';
+      const prompt = (document.getElementById('intake-prompt').value || '').trim();
+      const output = (document.getElementById('intake-output').value || '').trim();
+
+      btn.disabled = true;
+      btn.classList.add('opacity-70');
+      status.textContent = 'Posting to /api/audit...';
+
+      try {
+        const res = await fetch('/api/audit', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ discipline, prompt, output })
+        });
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        const data = await res.json();
+        if (!data || !Array.isArray(data.claims) || data.claims.length === 0) {
+          throw new Error('Empty claims payload');
+        }
+        renderWorkbenchClaims(data.claims, {
+          title: data.title || (discipline + ' — Live Audit'),
+          subtitle: data.auditId ? ('AUDIT ID: ' + data.auditId + ' · LIVE WORKER RESPONSE') : 'LIVE AUDIT · /api/audit'
+        }, false);
+        status.textContent = '';
+      } catch (_err) {
+        const fallbackList = Object.keys(DEFAULT_CLAIMS).map(id => Object.assign({ id }, DEFAULT_CLAIMS[id]));
+        renderWorkbenchClaims(fallbackList, {
+          title: 'Multi-Tenant Cloud IAM Isolation & Automated Triage Assessment',
+          subtitle: 'AI-GENERATED SECURITY & COMPLIANCE BRIEF · SAMPLE FALLBACK'
+        }, true);
+        status.textContent = '';
+      } finally {
+        btn.disabled = false;
+        btn.classList.remove('opacity-70');
+        switchView('workbench');
+      }
     }
   </script>
 
