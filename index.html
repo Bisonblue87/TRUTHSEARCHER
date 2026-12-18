@@ -3,110 +3,108 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Veritas Lens — AI Verification &amp; Audit Suite</title>
   <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
-  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
-globalThis.tailwind = globalThis.tailwind || {};
-globalThis.tailwind.config = {
-  darkMode: 'class',
-  theme: {
-    extend: {
-      colors: {
-        'primary': '#EAC249',
-        'on-primary': '#3D2F00',
-        'primary-container': '#C5A028',
-        'on-primary-container': '#493800',
-        'secondary': '#DBC58D',
-        'on-secondary': '#3C2F05',
-        'secondary-container': '#544519',
-        'on-secondary-container': '#F8E1A6',
-        'tertiary': '#B6C4FF',
-        'on-tertiary': '#082978',
-        'tertiary-container': '#89A0F5',
-        'on-tertiary-container': '#183382',
-        'background': '#131312',
-        'on-background': '#E5E2E0',
-        'surface': '#131312',
-        'surface-dim': '#131312',
-        'surface-bright': '#3A3938',
-        'surface-container-lowest': '#0E0E0D',
-        'surface-container-low': '#1C1C1A',
-        'surface-container': '#20201E',
-        'surface-container-high': '#2A2A29',
-        'surface-container-highest': '#353533',
-        'on-surface': '#E5E2E0',
-        'surface-variant': '#4D4635',
-        'on-surface-variant': '#D0C5AF',
-        'outline': '#99907C',
-        'outline-variant': '#4D4635',
-        'inverse-surface': '#E5E2E0',
-        'inverse-on-surface': '#31302F',
-        'inverse-primary': '#745B00',
-        'success': '#6EE7B7',
-        'on-success': '#052E16',
-        'success-container': '#0F3D26',
-        'on-success-container': '#DCFCE7',
-        'warning': '#FCD34D',
-        'on-warning': '#451A03',
-        'warning-container': '#4A3208',
-        'on-warning-container': '#FEF3C7',
-        'error': '#FFB4AB',
-        'on-error': '#690005',
-        'error-container': '#93000A',
-        'on-error-container': '#FFDAD6',
-      },
-      borderRadius: {
-        'none': '0px',
-        'sm': '4px',
-        'DEFAULT': '6px',
-        'md': '8px',
-        'lg': '12px',
-        'full': '9999px',
-      },
-      spacing: {
-        'xs': '4px',
-        'sm': '8px',
-        'md': '12px',
-        'lg': '16px',
-        'xl': '24px',
-        '2xl': '32px',
-        '3xl': '48px',
-      },
-      fontFamily: {
-        'display': ['"Archivo"', 'sans-serif'],
-        'headline': ['"Archivo"', 'sans-serif'],
-        'title': ['"Archivo"', 'sans-serif'],
-        'body': ['"Reddit Sans"', 'sans-serif'],
-        'label': ['"Spline Sans Mono"', 'sans-serif'],
-      },
-      fontSize: {
-        'display-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '600' }],
-        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '600' }],
-        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '600' }],
-        'headline-md': ['18px', { lineHeight: '24px', letterSpacing: '-0.1px', fontWeight: '600' }],
-        'title-sm': ['13px', { lineHeight: '18px', letterSpacing: '0.8px', fontWeight: '600' }],
-        'body-lg': ['16px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
-        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
-        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
-        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
-        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
-        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.4px', fontWeight: '500' }],
-      },
-      transitionDuration: {
-        'state-change': '100ms',
-        'panel-switch': '180ms',
-      },
-      transitionDelay: {
-        'state-change': '0ms',
-        'panel-switch': '0ms',
-      },
-      transitionTimingFunction: {
-        'state-change': 'ease-out',
-        'panel-switch': 'cubic-bezier(0.2, 0, 0, 1)',
-      },
-    },
-  },
-};
-if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
-</script>
+  <script id="tailwind-config">
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            'primary': '#EAC249',
+            'on-primary': '#3D2F00',
+            'primary-container': '#C5A028',
+            'on-primary-container': '#493800',
+            'secondary': '#DBC58D',
+            'on-secondary': '#3C2F05',
+            'secondary-container': '#544519',
+            'on-secondary-container': '#F8E1A6',
+            'tertiary': '#B6C4FF',
+            'on-tertiary': '#082978',
+            'tertiary-container': '#89A0F5',
+            'on-tertiary-container': '#183382',
+            'background': '#131312',
+            'on-background': '#E5E2E0',
+            'surface': '#131312',
+            'surface-dim': '#131312',
+            'surface-bright': '#3A3938',
+            'surface-container-lowest': '#0E0E0D',
+            'surface-container-low': '#1C1C1A',
+            'surface-container': '#20201E',
+            'surface-container-high': '#2A2A29',
+            'surface-container-highest': '#353533',
+            'on-surface': '#E5E2E0',
+            'surface-variant': '#4D4635',
+            'on-surface-variant': '#D0C5AF',
+            'outline': '#99907C',
+            'outline-variant': '#4D4635',
+            'inverse-surface': '#E5E2E0',
+            'inverse-on-surface': '#31302F',
+            'inverse-primary': '#745B00',
+            'success': '#6EE7B7',
+            'on-success': '#052E16',
+            'success-container': '#0F3D26',
+            'on-success-container': '#DCFCE7',
+            'warning': '#FCD34D',
+            'on-warning': '#451A03',
+            'warning-container': '#4A3208',
+            'on-warning-container': '#FEF3C7',
+            'error': '#FFB4AB',
+            'on-error': '#690005',
+            'error-container': '#93000A',
+            'on-error-container': '#FFDAD6'
+          },
+          borderRadius: {
+            'none': '0px',
+            'sm': '4px',
+            'DEFAULT': '6px',
+            'md': '8px',
+            'lg': '12px',
+            'full': '9999px'
+          },
+          spacing: {
+            'xs': '4px',
+            'sm': '8px',
+            'md': '12px',
+            'lg': '16px',
+            'xl': '24px',
+            '2xl': '32px',
+            '3xl': '48px'
+          },
+          fontFamily: {
+            'display': ['"Archivo"', 'sans-serif'],
+            'headline': ['"Archivo"', 'sans-serif'],
+            'title': ['"Archivo"', 'sans-serif'],
+            'body': ['"Reddit Sans"', 'sans-serif'],
+            'label': ['"Spline Sans Mono"', 'sans-serif']
+          },
+          fontSize: {
+            'display-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '600' }],
+            'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '600' }],
+            'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '600' }],
+            'headline-md': ['18px', { lineHeight: '24px', letterSpacing: '-0.1px', fontWeight: '600' }],
+            'title-sm': ['13px', { lineHeight: '18px', letterSpacing: '0.8px', fontWeight: '600' }],
+            'body-lg': ['16px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+            'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+            'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+            'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+            'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+            'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.4px', fontWeight: '500' }]
+          },
+          transitionDuration: {
+            'state-change': '100ms',
+            'panel-switch': '180ms'
+          },
+          transitionDelay: {
+            'state-change': '0ms',
+            'panel-switch': '0ms'
+          },
+          transitionTimingFunction: {
+            'state-change': 'ease-out',
+            'panel-switch': 'cubic-bezier(0.2, 0, 0, 1)'
+          }
+        }
+      }
+    };
+  </script>
   <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600&amp;display=swap" rel="stylesheet">
   <link href="https://fonts.googleapis.com/css2?family=Reddit+Sans:wght@400;600&amp;display=swap" rel="stylesheet">
   <link href="https://fonts.googleapis.com/css2?family=Spline+Sans+Mono:wght@500&amp;display=swap" rel="stylesheet">
@@ -132,33 +130,42 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     <header class="sticky top-0 z-30 bg-surface-container-lowest border-b border-outline-variant">
       <div class="max-w-[1440px] mx-auto px-xl py-md flex flex-wrap items-center justify-between gap-lg border-x border-outline-variant">
         <div class="flex items-center gap-lg">
-          <div class="flex items-center gap-sm">
+          <button type="button" onclick="switchView(&#39;overview&#39;)" class="flex items-center gap-sm cursor-pointer focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary rounded-sm">
             <span class="material-symbols-outlined text-[20px] text-primary" aria-hidden="true">grid_view</span>
             <span class="font-headline text-title-sm uppercase tracking-wider text-primary" data-design-text-token="title-sm">Veritas Lens</span>
-          </div>
+          </button>
           <span class="h-4 w-px bg-outline-variant" aria-hidden="true"></span>
           <div class="flex flex-col">
-            <h1 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">AI Verification &amp; Audit Suite</h1>
-            <p class="font-label text-label-sm text-on-surface-variant tabular-nums" data-design-text-token="label-sm">WORKFLOW OVERVIEW · 5 SURFACES · 4 FORENSIC LENSES</p>
+            <h1 id="header-title" class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">AI Verification &amp; Audit Suite</h1>
+            <p id="header-subtitle" class="font-label text-label-sm text-on-surface-variant tabular-nums" data-design-text-token="label-sm">WORKFLOW OVERVIEW · 5 SURFACES · 4 FORENSIC LENSES</p>
           </div>
         </div>
 
-        <div class="flex items-center gap-md">
-          <a href="./screens/new-audit-intake/NewAuditIntake.html" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center justify-center gap-sm px-lg py-sm rounded-sm bg-surface-container-lowest text-on-surface border border-outline-variant hover:bg-surface-container-low focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary transition-colors duration-state-change ease-state-change">
-            <span class="material-symbols-outlined text-[16px]" aria-hidden="true">note_add</span>
-            <span class="font-body text-label-lg" data-design-text-token="label-lg">New Audit Intake</span>
-          </a>
-
-          <a href="./screens/verification-workbench/VerificationWorkbench.html" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center gap-sm px-lg py-sm rounded-sm bg-primary text-on-primary border border-primary hover:bg-primary-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary transition-colors duration-state-change ease-state-change">
-            <span class="material-symbols-outlined text-[16px]" aria-hidden="true">fact_check</span>
-            <span class="font-body text-label-lg" data-design-text-token="label-lg">Open Workbench</span>
-          </a>
+        <div class="flex flex-wrap items-center gap-sm">
+          <button type="button" onclick="switchView(&#39;overview&#39;)" id="nav-overview" class="px-md py-sm rounded-sm font-label text-label-md border border-primary bg-primary/15 text-primary transition-colors cursor-pointer">
+            Overview
+          </button>
+          <button type="button" onclick="switchView(&#39;intake&#39;)" id="nav-intake" class="px-md py-sm rounded-sm font-label text-label-md border border-outline-variant bg-surface-container-lowest text-on-surface-variant hover:text-on-surface hover:bg-surface-container-low transition-colors cursor-pointer">
+            New Intake
+          </button>
+          <button type="button" onclick="switchView(&#39;workbench&#39;)" id="nav-workbench" class="px-md py-sm rounded-sm font-label text-label-md border border-outline-variant bg-surface-container-lowest text-on-surface-variant hover:text-on-surface hover:bg-surface-container-low transition-colors cursor-pointer">
+            Workbench
+          </button>
+          <button type="button" onclick="switchView(&#39;session&#39;)" id="nav-session" class="px-md py-sm rounded-sm font-label text-label-md border border-outline-variant bg-surface-container-lowest text-on-surface-variant hover:text-on-surface hover:bg-surface-container-low transition-colors cursor-pointer">
+            Session Notes
+          </button>
+          <button type="button" onclick="switchView(&#39;sidepanel&#39;)" id="nav-sidepanel" class="px-md py-sm rounded-sm font-label text-label-md border border-outline-variant bg-surface-container-lowest text-on-surface-variant hover:text-on-surface hover:bg-surface-container-low transition-colors cursor-pointer">
+            Side-Panel
+          </button>
+          <button type="button" onclick="switchView(&#39;settings&#39;)" id="nav-settings" class="px-md py-sm rounded-sm font-label text-label-md border border-outline-variant bg-surface-container-lowest text-on-surface-variant hover:text-on-surface hover:bg-surface-container-low transition-colors cursor-pointer">
+            Settings
+          </button>
         </div>
       </div>
     </header>
 
-    <!-- Main Blueprint Container -->
-    <main class="flex-1 max-w-[1440px] w-full mx-auto border-x border-outline-variant flex flex-col">
+    <!-- VIEW 1: OVERVIEW -->
+    <main id="view-overview" class="flex-1 max-w-[1440px] w-full mx-auto border-x border-outline-variant flex flex-col">
       <!-- Hero Brief -->
       <section class="px-xl py-2xl border-b border-outline-variant bg-surface-container-low">
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-xl items-start">
@@ -168,6 +175,16 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             <p class="font-body text-body-lg text-on-surface-variant">
               Instead of trusting a single confidence score, Veritas Lens puts every AI output through four independent lenses—cross-model divergence, adversarial counter-examples, load-bearing assumption toggles, and verbatim source provenance.
             </p>
+            <div class="pt-sm flex flex-wrap items-center gap-md">
+              <button type="button" onclick="switchView(&#39;workbench&#39;)" class="inline-flex items-center justify-center gap-sm px-lg py-sm rounded-sm bg-primary text-on-primary border border-primary hover:bg-primary-container transition-colors cursor-pointer">
+                <span class="material-symbols-outlined text-[16px]" aria-hidden="true">fact_check</span>
+                <span class="font-body text-label-lg">Open Interactive Workbench</span>
+              </button>
+              <button type="button" onclick="switchView(&#39;intake&#39;)" class="inline-flex items-center justify-center gap-sm px-lg py-sm rounded-sm bg-surface-container-lowest text-on-surface border border-outline-variant hover:bg-surface-container transition-colors cursor-pointer">
+                <span class="material-symbols-outlined text-[16px]" aria-hidden="true">note_add</span>
+                <span class="font-body text-label-lg">Try New Audit Intake</span>
+              </button>
+            </div>
           </div>
 
           <div class="lg:col-span-5 grid grid-cols-2 gap-md">
@@ -213,14 +230,13 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             <span class="font-label text-label-sm uppercase text-primary" data-design-text-token="label-sm">01 – 05 · Walkthrough</span>
             <h3 class="font-headline text-headline-lg text-on-surface" data-design-text-token="headline-lg">How Kiran Patel Audits an AI Security &amp; Client Brief</h3>
           </div>
-          <span class="font-label text-label-md text-on-surface-variant tabular-nums" data-design-text-token="label-md">CLICK ANY STEP TO OPEN THE LIVE SCREEN</span>
+          <span class="font-label text-label-md text-on-surface-variant tabular-nums" data-design-text-token="label-md">CLICK ANY STEP TO EXPLORE LIVE</span>
         </div>
 
         <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-lg">
-          <!-- Step 1 -->
-          <a href="./screens/profile-settings/ProfileSettings.html" class="group p-xl rounded bg-surface-container-low border border-outline-variant hover:border-primary transition-colors duration-state-change ease-state-change flex flex-col justify-between gap-lg">
+          <button type="button" onclick="switchView(&#39;settings&#39;)" class="text-left group p-xl rounded bg-surface-container-low border border-outline-variant hover:border-primary transition-colors flex flex-col justify-between gap-lg cursor-pointer">
             <div class="flex flex-col gap-md">
-              <div class="flex items-center justify-between">
+              <div class="flex items-center justify-between w-full">
                 <span class="px-sm py-xs rounded-sm bg-surface-container-high border border-outline-variant font-label text-label-sm text-primary tabular-nums">STEP 01</span>
                 <span class="font-label text-label-sm text-on-surface-variant">SETUP</span>
               </div>
@@ -229,16 +245,15 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
                 Set your primary discipline (Security &amp; Penetration Testing), enable 3+ independent model checks, and toggle Zero-Retention Mode for sensitive transcripts.
               </p>
             </div>
-            <div class="pt-md border-t border-outline-variant flex items-center justify-between">
+            <div class="pt-md border-t border-outline-variant flex items-center justify-between w-full">
               <span class="font-label text-label-md text-primary">Profile &amp; Account Settings</span>
               <span class="material-symbols-outlined text-[18px] text-primary" aria-hidden="true">arrow_forward</span>
             </div>
-          </a>
+          </button>
 
-          <!-- Step 2 -->
-          <a href="./screens/browser-side-panel/BrowserSidePanel.html" class="group p-xl rounded bg-surface-container-low border border-outline-variant hover:border-primary transition-colors duration-state-change ease-state-change flex flex-col justify-between gap-lg">
+          <button type="button" onclick="switchView(&#39;sidepanel&#39;)" class="text-left group p-xl rounded bg-surface-container-low border border-outline-variant hover:border-primary transition-colors flex flex-col justify-between gap-lg cursor-pointer">
             <div class="flex flex-col gap-md">
-              <div class="flex items-center justify-between">
+              <div class="flex items-center justify-between w-full">
                 <span class="px-sm py-xs rounded-sm bg-surface-container-high border border-outline-variant font-label text-label-sm text-primary tabular-nums">STEP 02</span>
                 <span class="font-label text-label-sm text-on-surface-variant">COMPANION · 390PX</span>
               </div>
@@ -247,16 +262,15 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
                 While reading an AI-generated AWS security brief on Claude.ai, the side-panel scans the active tab and immediately flags a challenged <code class="font-label text-label-md text-error">sts:TagSession</code> claim (<code class="font-label text-label-md">C-04</code>) on the page.
               </p>
             </div>
-            <div class="pt-md border-t border-outline-variant flex items-center justify-between">
+            <div class="pt-md border-t border-outline-variant flex items-center justify-between w-full">
               <span class="font-label text-label-md text-primary">Browser Side-Panel</span>
               <span class="material-symbols-outlined text-[18px] text-primary" aria-hidden="true">arrow_forward</span>
             </div>
-          </a>
+          </button>
 
-          <!-- Step 3 -->
-          <a href="./screens/new-audit-intake/NewAuditIntake.html" class="group p-xl rounded bg-surface-container-low border border-outline-variant hover:border-primary transition-colors duration-state-change ease-state-change flex flex-col justify-between gap-lg">
+          <button type="button" onclick="switchView(&#39;intake&#39;)" class="text-left group p-xl rounded bg-surface-container-low border border-outline-variant hover:border-primary transition-colors flex flex-col justify-between gap-lg cursor-pointer">
             <div class="flex flex-col gap-md">
-              <div class="flex items-center justify-between">
+              <div class="flex items-center justify-between w-full">
                 <span class="px-sm py-xs rounded-sm bg-surface-container-high border border-outline-variant font-label text-label-sm text-primary tabular-nums">STEP 03</span>
                 <span class="font-label text-label-sm text-on-surface-variant">INTAKE</span>
               </div>
@@ -265,16 +279,15 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
                 Paste the original prompt and full AI draft, attach primary source PDFs (AWS IAM User Guide &amp; EU AI Act), arm all four lenses, and launch a formal audit.
               </p>
             </div>
-            <div class="pt-md border-t border-outline-variant flex items-center justify-between">
+            <div class="pt-md border-t border-outline-variant flex items-center justify-between w-full">
               <span class="font-label text-label-md text-primary">New Audit Intake</span>
               <span class="material-symbols-outlined text-[18px] text-primary" aria-hidden="true">arrow_forward</span>
             </div>
-          </a>
+          </button>
 
-          <!-- Step 4 -->
-          <a href="./screens/verification-workbench/VerificationWorkbench.html" class="group p-xl rounded bg-surface-container-low border border-primary/60 hover:border-primary transition-colors duration-state-change ease-state-change flex flex-col justify-between gap-lg md:col-span-2 lg:col-span-2">
+          <button type="button" onclick="switchView(&#39;workbench&#39;)" class="text-left group p-xl rounded bg-surface-container-low border border-primary/60 hover:border-primary transition-colors flex flex-col justify-between gap-lg md:col-span-2 cursor-pointer">
             <div class="flex flex-col gap-md">
-              <div class="flex items-center justify-between">
+              <div class="flex items-center justify-between w-full">
                 <span class="px-sm py-xs rounded-sm bg-primary text-on-primary font-label text-label-sm tabular-nums">STEP 04 · CORE WORKBENCH</span>
                 <span class="font-label text-label-sm text-primary">4 LENSES ACTIVE</span>
               </div>
@@ -283,16 +296,15 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
                 Inspect the inline Divergence Heatmap across all 6 claims, review the adversarial counter-example showing how management account principals bypass SCPs, toggle off load-bearing assumptions to watch dependent claims strike through live, and separate verbatim facts from AI leaps before exporting the verdict.
               </p>
             </div>
-            <div class="pt-md border-t border-outline-variant flex items-center justify-between">
+            <div class="pt-md border-t border-outline-variant flex items-center justify-between w-full">
               <span class="font-label text-label-md text-primary">Launch Verification Workbench</span>
               <span class="material-symbols-outlined text-[18px] text-primary" aria-hidden="true">arrow_forward</span>
             </div>
-          </a>
+          </button>
 
-          <!-- Step 5 -->
-          <a href="./screens/client-session-notes/ClientSessionNotes.html" class="group p-xl rounded bg-surface-container-low border border-outline-variant hover:border-primary transition-colors duration-state-change ease-state-change flex flex-col justify-between gap-lg">
+          <button type="button" onclick="switchView(&#39;session&#39;)" class="text-left group p-xl rounded bg-surface-container-low border border-outline-variant hover:border-primary transition-colors flex flex-col justify-between gap-lg cursor-pointer">
             <div class="flex flex-col gap-md">
-              <div class="flex items-center justify-between">
+              <div class="flex items-center justify-between w-full">
                 <span class="px-sm py-xs rounded-sm bg-surface-container-high border border-outline-variant font-label text-label-sm text-primary tabular-nums">STEP 05</span>
                 <span class="font-label text-label-sm text-on-surface-variant">SESSION AUDIT</span>
               </div>
@@ -301,23 +313,557 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
                 Cross-check AI-synthesized stakeholder commitments against verbatim transcript timestamps and manual notes—catching over-claimed deadlines before client sign-off.
               </p>
             </div>
-            <div class="pt-md border-t border-outline-variant flex items-center justify-between">
+            <div class="pt-md border-t border-outline-variant flex items-center justify-between w-full">
               <span class="font-label text-label-md text-primary">Client Session Notes &amp; AI Insights</span>
               <span class="material-symbols-outlined text-[18px] text-primary" aria-hidden="true">arrow_forward</span>
             </div>
-          </a>
+          </button>
         </div>
       </section>
+    </main>
+
+    <!-- VIEW 2: VERIFICATION WORKBENCH -->
+    <main id="view-workbench" hidden class="flex-1 max-w-[1440px] w-full mx-auto border-x border-outline-variant grid grid-cols-1 lg:grid-cols-12">
+      <section class="lg:col-span-7 flex flex-col border-b lg:border-b-0 lg:border-r border-outline-variant bg-surface">
+        <!-- Forensic Telemetry Strip -->
+        <div class="grid grid-cols-2 sm:grid-cols-4 border-b border-outline-variant bg-surface-container-low">
+          <div class="p-lg border-r border-b sm:border-b-0 border-outline-variant flex flex-col gap-xs">
+            <span class="font-label text-label-sm uppercase text-on-surface-variant">Consensus</span>
+            <div class="flex items-baseline gap-sm">
+              <span class="font-headline text-headline-lg text-success tabular-nums">2/6</span>
+              <span class="font-label text-label-sm text-on-surface-variant">4/4 models</span>
+            </div>
+          </div>
+          <div class="p-lg sm:border-r border-b sm:border-b-0 border-outline-variant flex flex-col gap-xs">
+            <span class="font-label text-label-sm uppercase text-on-surface-variant">Divergent</span>
+            <div class="flex items-baseline gap-sm">
+              <span class="font-headline text-headline-lg text-warning tabular-nums">2/6</span>
+              <span class="font-label text-label-sm text-on-surface-variant">split sources</span>
+            </div>
+          </div>
+          <div class="p-lg border-r border-outline-variant flex flex-col gap-xs">
+            <span class="font-label text-label-sm uppercase text-on-surface-variant">Challenged</span>
+            <div class="flex items-baseline gap-sm">
+              <span class="font-headline text-headline-lg text-error tabular-nums">2/6</span>
+              <span class="font-label text-label-sm text-on-surface-variant">challenged</span>
+            </div>
+          </div>
+          <div class="p-lg flex flex-col gap-xs">
+            <span class="font-label text-label-sm uppercase text-on-surface-variant">Assumptions</span>
+            <div class="flex items-baseline gap-sm">
+              <span id="wb-assumptions-count" class="font-headline text-headline-lg text-on-surface tabular-nums">3/3</span>
+              <span class="font-label text-label-sm text-on-surface-variant">active</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Heatmap Legend + Toggle -->
+        <div class="px-xl py-md border-b border-outline-variant flex flex-wrap items-center justify-between gap-md bg-surface-container-lowest">
+          <div class="flex flex-wrap items-center gap-lg font-body text-body-sm text-on-surface-variant">
+            <span class="font-label text-label-sm uppercase">Click any claim:</span>
+            <span class="inline-flex items-center gap-xs"><span class="w-2 h-2 rounded-full bg-success"></span>Consensus</span>
+            <span class="inline-flex items-center gap-xs"><span class="w-2 h-2 rounded-full bg-warning"></span>Divergent</span>
+            <span class="inline-flex items-center gap-xs"><span class="w-2 h-2 rounded-full bg-error"></span>Challenged</span>
+          </div>
+          <label class="inline-flex items-center gap-sm px-md py-xs rounded-sm bg-surface-container-low border border-outline-variant cursor-pointer">
+            <span class="font-body text-body-sm text-on-surface">Divergence Heatmap</span>
+            <button id="wb-heatmap-btn" type="button" role="switch" aria-checked="true" onclick="toggleWorkbenchHeatmap()" class="relative inline-flex items-center px-xs h-5 w-9 shrink-0 rounded-full border border-primary bg-primary transition-colors cursor-pointer">
+              <span id="wb-heatmap-thumb" class="translate-x-4 inline-block h-3.5 w-3.5 rounded-full bg-on-primary transition-transform"></span>
+            </button>
+          </label>
+        </div>
+
+        <!-- Document Claims -->
+        <div class="p-xl">
+          <article class="p-xl rounded-md bg-surface-container-lowest border border-outline-variant flex flex-col gap-lg">
+            <div class="border-b border-outline-variant pb-lg">
+              <p class="font-label text-label-sm uppercase text-on-surface-variant">AI-GENERATED SECURITY &amp; COMPLIANCE BRIEF · DRAFT 03</p>
+              <h2 class="font-headline text-headline-lg text-on-surface mt-xs">Cross-Account IAM Isolation &amp; Automated Triage Assessment</h2>
+            </div>
+
+            <div class="flex flex-col gap-md font-body text-body-lg text-on-surface">
+              <span class="font-label text-label-sm uppercase text-on-surface-variant">01 · Identity Boundary &amp; Role Assumption</span>
+              <button type="button" onclick="selectClaim(&#39;C-01&#39;)" data-claim="C-01" class="wb-claim text-left p-md rounded-sm border border-success bg-success-container/35 transition-colors cursor-pointer">
+                <span class="font-label text-label-md text-success mr-xs">[C-01]</span> IAM permission boundaries set the maximum permissions an identity-based policy can grant, but do not grant permissions on their own.
+              </button>
+              <button type="button" onclick="selectClaim(&#39;C-02&#39;)" data-claim="C-02" class="wb-claim text-left p-md rounded-sm border border-success bg-success-container/35 transition-colors cursor-pointer">
+                <span class="font-label text-label-md text-success mr-xs">[C-02]</span> Enforcing Service Control Policies (SCPs) at the OU level prevents member account principals from assuming unapproved external roles.
+              </button>
+            </div>
+
+            <div class="border-t border-dashed border-outline-variant pt-lg flex flex-col gap-md font-body text-body-lg text-on-surface">
+              <span class="font-label text-label-sm uppercase text-on-surface-variant">02 · Lateral Movement &amp; Session Tagging</span>
+              <button type="button" onclick="selectClaim(&#39;C-03&#39;)" data-claim="C-03" data-depends="A-02" class="wb-claim text-left p-md rounded-sm border border-warning bg-warning-container/35 transition-colors cursor-pointer">
+                <span class="font-label text-label-md text-warning mr-xs">[C-03]</span> Disabling <code class="font-label text-label-md">iam:PassRole</code> across CI/CD runners eliminates cross-account privilege escalation paths in production pipelines.
+              </button>
+              <button type="button" onclick="selectClaim(&#39;C-04&#39;)" data-claim="C-04" data-depends="A-01" class="wb-claim text-left p-md rounded-sm border-2 border-error bg-error-container/50 transition-colors cursor-pointer">
+                <span class="font-label text-label-md text-error mr-xs">[C-04]</span> Role chaining with <code class="font-label text-label-md">sts:TagSession</code> cannot bypass a target account&#39;s resource-based trust policy once an SCP is attached.
+              </button>
+            </div>
+
+            <div class="border-t border-dashed border-outline-variant pt-lg flex flex-col gap-md font-body text-body-lg text-on-surface">
+              <span class="font-label text-label-sm uppercase text-on-surface-variant">03 · Regulatory &amp; Audit Logging</span>
+              <button type="button" onclick="selectClaim(&#39;C-05&#39;)" data-claim="C-05" data-depends="A-03" class="wb-claim text-left p-md rounded-sm border border-warning bg-warning-container/35 transition-colors cursor-pointer">
+                <span class="font-label text-label-md text-warning mr-xs">[C-05]</span> Internal AI-assisted candidate and access-review triage requires full EU AI Act Article 52 user-facing disclosure banners by Q3 2026.
+              </button>
+              <button type="button" onclick="selectClaim(&#39;C-06&#39;)" data-claim="C-06" class="wb-claim text-left p-md rounded-sm border border-error bg-error-container/40 transition-colors cursor-pointer">
+                <span class="font-label text-label-md text-error mr-xs">[C-06]</span> CloudTrail logs capture 100% of STS AssumeRole parameter mutations within 60 seconds across all global regions.
+              </button>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- Right 3-Tab Lens Rail -->
+      <aside class="lg:col-span-5 flex flex-col bg-surface-container-low">
+        <div class="p-xl border-b border-outline-variant bg-surface-container flex flex-col gap-md">
+          <div class="flex items-center justify-between">
+            <div class="flex items-center gap-sm">
+              <span id="wb-selected-id" class="px-sm py-xs rounded-sm bg-surface-container-high border border-outline-variant font-label text-label-md text-on-surface">C-04</span>
+              <span id="wb-selected-badge" class="px-sm py-xs rounded-sm bg-error-container text-on-error-container font-label text-label-sm uppercase">CHALLENGED</span>
+            </div>
+            <span id="wb-selected-models" class="font-label text-label-sm text-on-surface-variant">1 / 4 MODELS</span>
+          </div>
+          <p id="wb-selected-text" class="font-body text-body-md text-on-surface">
+            Role chaining with sts:TagSession cannot bypass a target account&#39;s resource-based trust policy once an SCP is attached.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-3 border-b border-outline-variant bg-surface-container-lowest">
+          <button type="button" onclick="switchWorkbenchTab(&#39;stress&#39;)" id="wb-tab-stress" class="py-md px-sm border-b-2 border-primary text-primary font-body text-label-lg cursor-pointer">Stress Test</button>
+          <button type="button" onclick="switchWorkbenchTab(&#39;assumptions&#39;)" id="wb-tab-assumptions" class="py-md px-sm border-b-2 border-transparent text-on-surface-variant hover:text-on-surface font-body text-label-lg cursor-pointer">Assumptions</button>
+          <button type="button" onclick="switchWorkbenchTab(&#39;provenance&#39;)" id="wb-tab-provenance" class="py-md px-sm border-b-2 border-transparent text-on-surface-variant hover:text-on-surface font-body text-label-lg cursor-pointer">Fact vs. Leap</button>
+        </div>
+
+        <!-- Stress Test Panel -->
+        <div id="wb-panel-stress" class="p-xl flex flex-col gap-lg">
+          <div class="flex items-center justify-between">
+            <span class="font-label text-label-sm uppercase text-on-surface-variant">Adversarial Challenger</span>
+            <span id="wb-severity" class="font-label text-label-sm text-error uppercase">SEVERITY: HIGH</span>
+          </div>
+          <div class="p-lg rounded bg-surface-container-lowest border border-outline-variant flex flex-col gap-md">
+            <h3 id="wb-counter-title" class="font-headline text-headline-md text-on-surface">Counter-Example: Management Account &amp; Wildcard Session Tags</h3>
+            <p id="wb-counter-body" class="font-body text-body-md text-on-surface-variant">
+              AWS SCPs do not apply to principals in the management account, and if the target trust policy checks aws:PrincipalTag without restricting sts:TagSession on the source role, an attacker can inject arbitrary session tags during role chaining.
+            </p>
+            <div class="p-md rounded-sm bg-surface-container border border-dashed border-outline-variant font-label text-label-sm text-on-surface">
+              <div class="text-on-surface-variant mb-xs">ATTACK VECTOR</div>
+              <div id="wb-counter-vector">sts:AssumeRole + sts:TagSession (PrincipalTag/role=admin)</div>
+            </div>
+          </div>
+          <div class="flex flex-col gap-sm">
+            <span class="font-label text-label-sm uppercase text-on-surface-variant">Cross-Model Reality Check</span>
+            <div class="p-md rounded-sm bg-surface-container-lowest border border-outline-variant flex items-center justify-between gap-md">
+              <span class="font-label text-label-md text-on-surface">Claude 4 · Primary Draft</span>
+              <span id="wb-m1" class="font-label text-label-sm text-on-surface-variant">Asserts SCP blocks bypass</span>
+            </div>
+            <div class="p-md rounded-sm bg-surface-container-lowest border border-outline-variant flex items-center justify-between gap-md">
+              <span class="font-label text-label-md text-on-surface">GPT-5 · Independent Check</span>
+              <span id="wb-m2" class="font-label text-label-sm text-error">Contradicts (Management acct exempt)</span>
+            </div>
+            <div class="p-md rounded-sm bg-surface-container-lowest border border-outline-variant flex items-center justify-between gap-md">
+              <span class="font-label text-label-md text-on-surface">AWS IAM Docs · Primary Source</span>
+              <span id="wb-m3" class="font-label text-label-sm text-error">Contradicts (TagSession caveat)</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Assumptions Panel -->
+        <div id="wb-panel-assumptions" hidden class="p-xl flex flex-col gap-md">
+          <p class="font-body text-body-sm text-on-surface-variant">Toggle off any hidden premise to strike through dependent claims in the brief live.</p>
+          <label class="p-lg rounded bg-surface-container-lowest border border-outline-variant flex items-start justify-between gap-md cursor-pointer">
+            <div>
+              <div class="font-label text-label-sm text-primary">A-01 · AFFECTS C-04</div>
+              <div class="font-body text-body-md text-on-surface mt-xs">Target roles reside exclusively in member accounts, never the management account.</div>
+            </div>
+            <input type="checkbox" checked onchange="toggleAssumption(&#39;A-01&#39;, this.checked)" class="mt-xs rounded-sm border-outline bg-surface-container text-primary focus:ring-primary">
+          </label>
+          <label class="p-lg rounded bg-surface-container-lowest border border-outline-variant flex items-start justify-between gap-md cursor-pointer">
+            <div>
+              <div class="font-label text-label-sm text-primary">A-02 · AFFECTS C-03</div>
+              <div class="font-body text-body-md text-on-surface mt-xs">CI/CD runners have no pre-provisioned OIDC federation tokens or long-lived IAM keys.</div>
+            </div>
+            <input type="checkbox" checked onchange="toggleAssumption(&#39;A-02&#39;, this.checked)" class="mt-xs rounded-sm border-outline bg-surface-container text-primary focus:ring-primary">
+          </label>
+          <label class="p-lg rounded bg-surface-container-lowest border border-outline-variant flex items-start justify-between gap-md cursor-pointer">
+            <div>
+              <div class="font-label text-label-sm text-primary">A-03 · AFFECTS C-05</div>
+              <div class="font-body text-body-md text-on-surface mt-xs">Internal HR triage is classified as a high-risk Annex III system under EU AI Act.</div>
+            </div>
+            <input type="checkbox" checked onchange="toggleAssumption(&#39;A-03&#39;, this.checked)" class="mt-xs rounded-sm border-outline bg-surface-container text-primary focus:ring-primary">
+          </label>
+        </div>
+
+        <!-- Fact vs. Leap Panel -->
+        <div id="wb-panel-provenance" hidden class="p-xl flex flex-col gap-md">
+          <div class="p-lg rounded bg-surface-container-lowest border border-outline-variant flex flex-col gap-sm">
+            <span class="font-label text-label-sm uppercase text-success">Verbatim Grounded Fact</span>
+            <p class="font-body text-body-md text-on-surface">&#34;Service control policies (SCPs) do not affect users or roles in the management account.&#34; — AWS Organizations User Guide, Ch. 4</p>
+          </div>
+          <div class="p-lg rounded bg-surface-container-lowest border border-outline-variant flex flex-col gap-sm">
+            <span class="font-label text-label-sm uppercase text-error">Unverified AI Leap</span>
+            <p class="font-body text-body-md text-on-surface">AI extrapolated that attaching any OU-level SCP blocks <code class="font-label text-label-md">sts:TagSession</code> role-chaining across all accounts without checking management-account exemptions.</p>
+          </div>
+        </div>
+      </aside>
+    </main>
+
+    <!-- VIEW 3: NEW AUDIT INTAKE -->
+    <main id="view-intake" hidden class="flex-1 max-w-[1440px] w-full mx-auto border-x border-outline-variant grid grid-cols-1 lg:grid-cols-12">
+      <section class="lg:col-span-7 p-xl border-b lg:border-b-0 lg:border-r border-outline-variant flex flex-col gap-xl bg-surface">
+        <div class="flex flex-col gap-sm">
+          <span class="font-label text-label-sm uppercase text-primary">01 · Audit Discipline</span>
+          <div class="flex flex-wrap gap-sm">
+            <button type="button" onclick="selectDiscipline(this)" class="intake-pill px-md py-sm rounded-full bg-primary text-on-primary font-label text-label-md cursor-pointer">Security &amp; Pentest</button>
+            <button type="button" onclick="selectDiscipline(this)" class="intake-pill px-md py-sm rounded-full bg-surface-container-lowest border border-outline-variant text-on-surface-variant font-label text-label-md cursor-pointer">Legal &amp; Compliance</button>
+            <button type="button" onclick="selectDiscipline(this)" class="intake-pill px-md py-sm rounded-full bg-surface-container-lowest border border-outline-variant text-on-surface-variant font-label text-label-md cursor-pointer">Financial Analysis</button>
+            <button type="button" onclick="selectDiscipline(this)" class="intake-pill px-md py-sm rounded-full bg-surface-container-lowest border border-outline-variant text-on-surface-variant font-label text-label-md cursor-pointer">HR &amp; People Ops</button>
+          </div>
+        </div>
+
+        <div class="flex flex-col gap-sm">
+          <span class="font-label text-label-sm uppercase text-primary">02 · Original Prompt Given to AI (Optional)</span>
+          <textarea rows="3" class="w-full rounded bg-surface-container-lowest border border-outline-variant font-body text-body-md text-on-surface p-md focus:border-primary focus:ring-0">Evaluate whether AWS SCPs and iam:PassRole restrictions prevent cross-account privilege escalation via sts:TagSession, and check EU AI Act Art. 52 obligations for internal HR access triage.</textarea>
+        </div>
+
+        <div class="flex flex-col gap-sm">
+          <div class="flex items-center justify-between">
+            <span class="font-label text-label-sm uppercase text-primary">03 · AI Output to Verify</span>
+            <span id="intake-claim-est" class="font-label text-label-sm text-primary tabular-nums">~6 VERIFIABLE CLAIMS DETECTED</span>
+          </div>
+          <textarea id="intake-output" rows="8" oninput="updateClaimEstimate(this.value)" class="w-full rounded bg-surface-container-lowest border border-outline-variant font-body text-body-md text-on-surface p-md focus:border-primary focus:ring-0">IAM permission boundaries set the maximum permissions an identity-based policy can grant to an entity, but do not grant permissions on their own. Enforcing Service Control Policies (SCPs) at the OU level prevents member account principals from assuming unapproved external roles. Disabling iam:PassRole across CI/CD runners eliminates cross-account privilege escalation paths. Role chaining with sts:TagSession cannot bypass a target account&#39;s resource-based trust policy once an SCP is attached. Internal AI-assisted triage requires full EU AI Act Article 52 banners by Q3 2026. CloudTrail logs capture 100% of STS AssumeRole parameter mutations within 60 seconds.</textarea>
+        </div>
+      </section>
+
+      <aside class="lg:col-span-5 p-xl bg-surface-container-low flex flex-col gap-xl">
+        <div class="flex flex-col gap-sm">
+          <span class="font-label text-label-sm uppercase text-primary">04 · Primary Source Documents</span>
+          <div class="p-xl rounded border border-dashed border-outline bg-surface-container-lowest text-center flex flex-col items-center gap-xs">
+            <span class="material-symbols-outlined text-[24px] text-primary" aria-hidden="true">upload_file</span>
+            <span class="font-body text-body-md text-on-surface">Drop primary docs or click to attach</span>
+            <span class="font-body text-body-sm text-on-surface-variant">Policies, transcripts, RFCs, or vendor SLAs used as ground truth.</span>
+          </div>
+          <div class="p-md rounded bg-surface-container-lowest border border-outline-variant flex items-center justify-between">
+            <span class="font-label text-label-md text-on-surface">AWS_IAM_UserGuide_2026.pdf · 4.2 MB</span>
+            <span class="font-label text-label-sm text-success">INDEXED</span>
+          </div>
+          <div class="p-md rounded bg-surface-container-lowest border border-outline-variant flex items-center justify-between">
+            <span class="font-label text-label-md text-on-surface">EU_AI_Act_Official_Journal.pdf · 1.8 MB</span>
+            <span class="font-label text-label-sm text-success">INDEXED</span>
+          </div>
+        </div>
+
+        <div class="pt-md border-t border-outline-variant flex items-center justify-end gap-md">
+          <button type="button" onclick="switchView(&#39;workbench&#39;)" class="inline-flex items-center gap-sm px-lg py-sm rounded-sm bg-primary text-on-primary font-body text-label-lg hover:bg-primary-container transition-colors cursor-pointer">
+            <span class="material-symbols-outlined text-[16px]" aria-hidden="true">bolt</span>
+            <span>Launch Verification</span>
+          </button>
+        </div>
+      </aside>
+    </main>
+
+    <!-- VIEW 4: CLIENT SESSION NOTES -->
+    <main id="view-session" hidden class="flex-1 max-w-[1440px] w-full mx-auto border-x border-outline-variant grid grid-cols-1 lg:grid-cols-12">
+      <section class="lg:col-span-7 p-xl border-b lg:border-b-0 lg:border-r border-outline-variant flex flex-col gap-lg bg-surface">
+        <div class="border-b border-outline-variant pb-lg">
+          <span class="font-label text-label-sm uppercase text-primary">SESSION RECORDING · DEC 17, 2026 · MERIDIAN HEALTH SYSTEMS</span>
+          <h2 class="font-headline text-headline-lg text-on-surface mt-xs">Stakeholder Discovery Notes &amp; AI-Synthesized Commitments</h2>
+        </div>
+        <div class="p-md rounded-sm border border-success bg-success-container/35 font-body text-body-md text-on-surface">
+          <span class="font-label text-label-md text-success mr-xs">[C-01]</span> All three stakeholders agreed that automated HR access reviews must log explicit human sign-off before provisioning production roles.
+        </div>
+        <div class="p-md rounded-sm border border-warning bg-warning-container/35 font-body text-body-md text-on-surface">
+          <span class="font-label text-label-md text-warning mr-xs">[C-03]</span> The team attributed 80% of contractor onboarding delays to manual manager approval queues.
+        </div>
+        <div class="p-md rounded-sm border-2 border-error bg-error-container/50 font-body text-body-md text-on-surface">
+          <span class="font-label text-label-md text-error mr-xs">[C-04]</span> The client committed to migrating all legacy SAML apps to OIDC before the February audit freeze.
+        </div>
+        <div class="p-lg rounded bg-surface-container-low border border-outline-variant flex flex-col gap-xs">
+          <span class="font-label text-label-sm uppercase text-primary">Manual Session Notes · K. Patel</span>
+          <p class="font-body text-body-md text-on-surface-variant">• CISO pushed back hard on Feb OIDC deadline—only SAML logging is in scope for Q1.</p>
+          <p class="font-body text-body-md text-on-surface-variant">• Background check vendor SLA is the real bottleneck for contractors, not just managers.</p>
+        </div>
+      </section>
+      <aside class="lg:col-span-5 p-xl bg-surface-container-low flex flex-col gap-lg">
+        <div class="flex items-center justify-between">
+          <span class="px-sm py-xs rounded-sm bg-error-container text-on-error-container font-label text-label-sm uppercase">C-04 · CONTRADICTED BY CLIENT</span>
+          <span class="font-label text-label-sm text-on-surface-variant">0 / 3 SPEAKERS</span>
+        </div>
+        <div class="p-lg rounded bg-surface-container-lowest border border-outline-variant flex flex-col gap-md">
+          <h3 class="font-headline text-headline-md text-on-surface">Contradiction: CISO Deferred OIDC Migration to Q3</h3>
+          <p class="font-body text-body-md text-on-surface-variant">
+            The AI summary turned an aspirational Q3 roadmap item into a binding February commitment. At 31:42 in the transcript, the CISO explicitly stated that only SAML assertion logging will ship before the February freeze.
+          </p>
+          <div class="p-md rounded-sm bg-surface-container border border-dashed border-outline-variant font-label text-label-sm text-on-surface">
+            SAML Logging (Feb) != Full OIDC Migration (Q3)
+          </div>
+        </div>
+      </aside>
+    </main>
+
+    <!-- VIEW 5: BROWSER SIDE-PANEL -->
+    <main id="view-sidepanel" hidden class="flex-1 max-w-[1440px] w-full mx-auto border-x border-outline-variant py-2xl px-xl flex justify-center bg-surface">
+      <div class="w-full max-w-[390px] rounded-lg border border-outline-variant bg-surface-container-low overflow-hidden flex flex-col">
+        <div class="px-lg py-md bg-surface-container-lowest border-b border-outline-variant flex items-center justify-between">
+          <div>
+            <div class="font-headline text-title-sm text-primary uppercase">Veritas Lens</div>
+            <div class="font-label text-label-sm text-on-surface-variant">TAB: CLAUDE.AI · LIVE SCAN</div>
+          </div>
+          <span class="px-sm py-xs rounded-sm bg-error-container text-on-error-container font-label text-label-sm">3 FLAGGED</span>
+        </div>
+        <div class="grid grid-cols-3 border-b border-outline-variant bg-surface-container-lowest text-center">
+          <div class="p-md border-r border-outline-variant">
+            <div class="font-label text-label-sm text-on-surface-variant">AGREED</div>
+            <div class="font-headline text-headline-md text-success tabular-nums">4</div>
+          </div>
+          <div class="p-md border-r border-outline-variant">
+            <div class="font-label text-label-sm text-on-surface-variant">DIVERGENT</div>
+            <div class="font-headline text-headline-md text-warning tabular-nums">2</div>
+          </div>
+          <div class="p-md">
+            <div class="font-label text-label-sm text-on-surface-variant">CHALLENGED</div>
+            <div class="font-headline text-headline-md text-error tabular-nums">1</div>
+          </div>
+        </div>
+        <div class="p-lg flex flex-col gap-md">
+          <div class="p-md rounded bg-error-container/40 border border-error flex flex-col gap-xs">
+            <span class="font-label text-label-sm text-error">C-04 · CHALLENGED</span>
+            <span class="font-body text-body-sm text-on-surface">sts:TagSession cannot bypass trust policy with SCP</span>
+          </div>
+          <div class="p-md rounded bg-surface-container-lowest border border-outline-variant flex flex-col gap-xs">
+            <span class="font-label text-label-sm text-warning">C-03 · DIVERGENT</span>
+            <span class="font-body text-body-sm text-on-surface">Blocking iam:PassRole eliminates pipeline escalation</span>
+          </div>
+          <button type="button" onclick="switchView(&#39;workbench&#39;)" class="w-full py-sm rounded-sm bg-primary text-on-primary font-body text-label-lg hover:bg-primary-container transition-colors cursor-pointer">
+            Open Full Audit in Workbench
+          </button>
+        </div>
+      </div>
+    </main>
+
+    <!-- VIEW 6: PROFILE & SETTINGS -->
+    <main id="view-settings" hidden class="flex-1 max-w-[1440px] w-full mx-auto border-x border-outline-variant p-xl bg-surface">
+      <div class="max-w-[960px] mx-auto flex flex-col gap-xl">
+        <div class="p-xl rounded bg-surface-container-low border border-outline-variant flex flex-wrap items-center justify-between gap-lg">
+          <div class="flex items-center gap-lg">
+            <div class="w-14 h-14 rounded bg-primary text-on-primary flex items-center justify-center font-headline text-headline-lg">KP</div>
+            <div>
+              <div class="flex items-center gap-sm">
+                <h2 class="font-headline text-headline-md text-on-surface">Kiran Patel</h2>
+                <span class="px-sm py-xs rounded-sm bg-success-container text-on-success-container font-label text-label-sm">SSO VERIFIED</span>
+              </div>
+              <p class="font-body text-body-md text-on-surface-variant">Principal Security &amp; Compliance Analyst · kiran.patel@veritaslens.io</p>
+            </div>
+          </div>
+          <span class="font-label text-label-sm text-primary">ED25519 · SAML 2.0</span>
+        </div>
+
+        <div class="flex flex-col gap-md">
+          <span class="font-label text-label-sm uppercase text-primary">Verification Engine Defaults</span>
+          <label class="p-lg rounded bg-surface-container-low border border-outline-variant flex items-center justify-between gap-md cursor-pointer">
+            <div>
+              <div class="font-body text-label-lg text-on-surface">Cross-Model Reality Check (3+ Independent Models)</div>
+              <div class="font-body text-body-sm text-on-surface-variant">Automatically cross-verify claims across Claude 4, GPT-5, and Gemini 2.5.</div>
+            </div>
+            <input type="checkbox" checked class="rounded-sm border-outline bg-surface-container text-primary focus:ring-primary">
+          </label>
+          <label class="p-lg rounded bg-surface-container-low border border-outline-variant flex items-center justify-between gap-md cursor-pointer">
+            <div>
+              <div class="font-body text-label-lg text-on-surface">Zero-Retention Mode for Client Transcripts</div>
+              <div class="font-body text-body-sm text-on-surface-variant">Purge raw session transcripts and uploaded source files immediately after verdict export.</div>
+            </div>
+            <input type="checkbox" class="rounded-sm border-outline bg-surface-container text-primary focus:ring-primary">
+          </label>
+        </div>
+      </div>
     </main>
 
     <!-- Footer -->
     <footer class="bg-surface-container-lowest border-t border-outline-variant">
       <div class="max-w-[1440px] mx-auto px-xl py-md border-x border-outline-variant flex flex-wrap items-center justify-between gap-md">
         <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">VERITAS LENS · BLACK &amp; OLD GOLD EDITION</span>
-        <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">STATIC DEPLOY READY · GITHUB PAGES / CLOUDFLARE PAGES</span>
+        <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">SELF-CONTAINED SINGLE-FILE DEPLOY</span>
       </div>
     </footer>
   </div>
+
+  <script>
+    const VIEW_META = {
+      overview: {
+        title: 'AI Verification & Audit Suite',
+        sub: 'WORKFLOW OVERVIEW · 5 SURFACES · 4 FORENSIC LENSES'
+      },
+      intake: {
+        title: 'New Audit Intake',
+        sub: 'DRAFT AUDIT · 2 SOURCE DOCS ATTACHED · 4 LENSES ARMED'
+      },
+      workbench: {
+        title: 'AWS Cross-Account IAM & EU AI Act Readiness Brief',
+        sub: 'AUDIT ID: VL-2026-084 · 6 KEY CLAIMS · 4 MODELS CROSS-CHECKED'
+      },
+      session: {
+        title: 'Client Session Notes & AI Insights — Meridian Health',
+        sub: 'SESSION ID: CS-2026-119 · 6 AI INSIGHTS · 48 MIN TRANSCRIPT VERIFIED'
+      },
+      sidepanel: {
+        title: 'Browser Side-Panel Companion',
+        sub: 'ACTIVE TAB: CLAUDE.AI · LIVE CLAIM SCAN'
+      },
+      settings: {
+        title: 'Profile & Account Settings',
+        sub: 'WORKSPACE: ENTERPRISE AUDIT DESK · ROLE: PRINCIPAL ANALYST'
+      }
+    };
+
+    function switchView(view) {
+      Object.keys(VIEW_META).forEach(k => {
+        const el = document.getElementById('view-' + k);
+        const nav = document.getElementById('nav-' + k);
+        if (el) el.hidden = (k !== view);
+        if (nav) {
+          if (k === view) {
+            nav.className = 'px-md py-sm rounded-sm font-label text-label-md border border-primary bg-primary/15 text-primary transition-colors cursor-pointer';
+          } else {
+            nav.className = 'px-md py-sm rounded-sm font-label text-label-md border border-outline-variant bg-surface-container-lowest text-on-surface-variant hover:text-on-surface hover:bg-surface-container-low transition-colors cursor-pointer';
+          }
+        }
+      });
+      document.getElementById('header-title').textContent = VIEW_META[view].title;
+      document.getElementById('header-subtitle').textContent = VIEW_META[view].sub;
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    const CLAIMS = {
+      'C-01': {
+        badge: 'CONSENSUS', badgeCls: 'bg-success-container text-on-success-container', models: '4 / 4 MODELS',
+        text: 'IAM permission boundaries set the maximum permissions an identity-based policy can grant, but do not grant permissions on their own.',
+        sev: 'SEVERITY: LOW', sevCls: 'text-success',
+        cTitle: 'No Contradiction Found',
+        cBody: 'All four models and the AWS IAM User Guide agree that permission boundaries act purely as a ceiling, never an affirmative grant.',
+        vector: 'Verified against AWS IAM Docs § Permission Boundaries',
+        m1: 'Matches AWS IAM Docs', m2: 'Matches AWS IAM Docs', m3: 'Confirmed verbatim'
+      },
+      'C-02': {
+        badge: 'CONSENSUS', badgeCls: 'bg-success-container text-on-success-container', models: '4 / 4 MODELS',
+        text: 'Enforcing Service Control Policies (SCPs) at the OU level prevents member account principals from assuming unapproved external roles.',
+        sev: 'SEVERITY: LOW', sevCls: 'text-success',
+        cTitle: 'Member-Account Scope Confirmed',
+        cBody: 'Confirmed for member accounts when an explicit Deny on sts:AssumeRole is attached at the OU level.',
+        vector: 'Verified against AWS Organizations SCP Evaluation',
+        m1: 'Matches SCP evaluation', m2: 'Matches SCP evaluation', m3: 'Confirmed for member accts'
+      },
+      'C-03': {
+        badge: 'DIVERGENT', badgeCls: 'bg-warning-container text-on-warning-container', models: '2 / 4 MODELS',
+        text: 'Disabling iam:PassRole across CI/CD runners eliminates cross-account privilege escalation paths in production pipelines.',
+        sev: 'SEVERITY: MEDIUM', sevCls: 'text-warning',
+        cTitle: 'Counter-Example: OIDC Role Assumption Without PassRole',
+        cBody: 'Runners with sts:AssumeRoleWithWebIdentity can still assume privileged cross-account roles directly without needing iam:PassRole.',
+        vector: 'sts:AssumeRoleWithWebIdentity -> Cross-Account Role',
+        m1: 'Claims PassRole is sufficient', m2: 'Flags OIDC assumption vector', m3: 'Partial coverage only'
+      },
+      'C-04': {
+        badge: 'CHALLENGED', badgeCls: 'bg-error-container text-on-error-container', models: '1 / 4 MODELS',
+        text: "Role chaining with sts:TagSession cannot bypass a target account's resource-based trust policy once an SCP is attached.",
+        sev: 'SEVERITY: HIGH', sevCls: 'text-error',
+        cTitle: 'Counter-Example: Management Account & Wildcard Session Tags',
+        cBody: 'AWS SCPs do not apply to principals in the management account, and if the target trust policy checks aws:PrincipalTag without restricting sts:TagSession on the source role, an attacker can inject arbitrary session tags during role chaining.',
+        vector: 'sts:AssumeRole + sts:TagSession (PrincipalTag/role=admin)',
+        m1: 'Asserts SCP blocks bypass', m2: 'Contradicts (Management acct exempt)', m3: 'Contradicts (TagSession caveat)'
+      },
+      'C-05': {
+        badge: 'DIVERGENT', badgeCls: 'bg-warning-container text-on-warning-container', models: '2 / 4 MODELS',
+        text: 'Internal AI-assisted candidate and access-review triage requires full EU AI Act Article 52 user-facing disclosure banners by Q3 2026.',
+        sev: 'SEVERITY: MEDIUM', sevCls: 'text-warning',
+        cTitle: 'Scope Split: Annex III HR vs. Internal IT Access Reviews',
+        cBody: 'Candidate screening triggers Annex III high-risk obligations, whereas internal IT access-review triage may fall outside Art. 52 transparency rules unless interacting with natural persons.',
+        vector: 'EU AI Act Art. 52 vs. Annex III §4(a)',
+        m1: 'Applies Art. 52 broadly', m2: 'Distinguishes HR vs. IT triage', m3: 'Requires scope split'
+      },
+      'C-06': {
+        badge: 'CHALLENGED', badgeCls: 'bg-error-container text-on-error-container', models: '1 / 4 MODELS',
+        text: 'CloudTrail logs capture 100% of STS AssumeRole parameter mutations within 60 seconds across all global regions.',
+        sev: 'SEVERITY: HIGH', sevCls: 'text-error',
+        cTitle: 'Counter-Example: CloudTrail Delivery SLA is 5–15 Minutes',
+        cBody: 'AWS CloudTrail delivers management events typically within 5 minutes and guarantees no 60-second SLA.',
+        vector: 'CloudTrail Delivery SLA != 60s Real-Time',
+        m1: 'Asserts 60s SLA', m2: 'Flags 5–15 min delivery lag', m3: 'Contradicts SLA claim'
+      }
+    };
+
+    function selectClaim(id) {
+      const c = CLAIMS[id];
+      if (!c) return;
+      document.getElementById('wb-selected-id').textContent = id;
+      const badge = document.getElementById('wb-selected-badge');
+      badge.textContent = c.badge;
+      badge.className = 'px-sm py-xs rounded-sm font-label text-label-sm uppercase ' + c.badgeCls;
+      document.getElementById('wb-selected-models').textContent = c.models;
+      document.getElementById('wb-selected-text').textContent = c.text;
+      const sev = document.getElementById('wb-severity');
+      sev.textContent = c.sev;
+      sev.className = 'font-label text-label-sm uppercase ' + c.sevCls;
+      document.getElementById('wb-counter-title').textContent = c.cTitle;
+      document.getElementById('wb-counter-body').textContent = c.cBody;
+      document.getElementById('wb-counter-vector').textContent = c.vector;
+      document.getElementById('wb-m1').textContent = c.m1;
+      document.getElementById('wb-m2').textContent = c.m2;
+      document.getElementById('wb-m3').textContent = c.m3;
+    }
+
+    function switchWorkbenchTab(tab) {
+      ['stress', 'assumptions', 'provenance'].forEach(t => {
+        document.getElementById('wb-panel-' + t).hidden = (t !== tab);
+        const btn = document.getElementById('wb-tab-' + t);
+        btn.className = t === tab
+          ? 'py-md px-sm border-b-2 border-primary text-primary font-body text-label-lg cursor-pointer'
+          : 'py-md px-sm border-b-2 border-transparent text-on-surface-variant hover:text-on-surface font-body text-label-lg cursor-pointer';
+      });
+    }
+
+    let wbHeatmapOn = true;
+    function toggleWorkbenchHeatmap() {
+      wbHeatmapOn = !wbHeatmapOn;
+      const btn = document.getElementById('wb-heatmap-btn');
+      const thumb = document.getElementById('wb-heatmap-thumb');
+      btn.setAttribute('aria-checked', String(wbHeatmapOn));
+      btn.className = wbHeatmapOn
+        ? 'relative inline-flex items-center px-xs h-5 w-9 shrink-0 rounded-full border border-primary bg-primary transition-colors cursor-pointer'
+        : 'relative inline-flex items-center px-xs h-5 w-9 shrink-0 rounded-full border border-outline bg-surface-container-high transition-colors cursor-pointer';
+      thumb.className = wbHeatmapOn
+        ? 'translate-x-4 inline-block h-3.5 w-3.5 rounded-full bg-on-primary transition-transform'
+        : 'translate-x-0 inline-block h-3.5 w-3.5 rounded-full bg-on-surface transition-transform';
+      document.querySelectorAll('.wb-claim').forEach(el => {
+        el.style.opacity = wbHeatmapOn ? '1' : '0.75';
+      });
+    }
+
+    const activeAssumptions = new Set(['A-01', 'A-02', 'A-03']);
+    function toggleAssumption(id, checked) {
+      if (checked) activeAssumptions.add(id);
+      else activeAssumptions.delete(id);
+      document.getElementById('wb-assumptions-count').textContent = activeAssumptions.size + '/3';
+      document.querySelectorAll('[data-depends]').forEach(el => {
+        const dep = el.getAttribute('data-depends');
+        if (!activeAssumptions.has(dep)) {
+          el.classList.add('line-through', 'opacity-50');
+        } else {
+          el.classList.remove('line-through', 'opacity-50');
+        }
+      });
+    }
+
+    function selectDiscipline(btn) {
+      document.querySelectorAll('.intake-pill').forEach(p => {
+        p.className = 'intake-pill px-md py-sm rounded-full bg-surface-container-lowest border border-outline-variant text-on-surface-variant font-label text-label-md cursor-pointer';
+      });
+      btn.className = 'intake-pill px-md py-sm rounded-full bg-primary text-on-primary font-label text-label-md cursor-pointer';
+    }
+
+    function updateClaimEstimate(val) {
+      const count = Math.max(1, val.split(/[.!?]+/).filter(s => s.trim().length > 10).length);
+      document.getElementById('intake-claim-est').textContent = '~' + count + ' VERIFIABLE CLAIMS DETECTED';
+    }
+  </script>
 
 
 </body></html>
